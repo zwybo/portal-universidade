@@ -1,0 +1,1131 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // Inicializa ícones Lucide
+  lucide.createIcons();
+  // Botão de alternância de Tema (Dark / Light)
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  
+  if (themeToggleBtn) {
+    // Verifica se o usuário já tinha salvo o tema escuro antes
+    const savedTheme = localStorage.getItem("portal_theme");
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggleBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+
+      // Troca o ícone do botão
+      themeToggleBtn.innerHTML = isDark 
+        ? '<i data-lucide="sun"></i>' 
+        : '<i data-lucide="moon"></i>';
+      
+      lucide.createIcons();
+
+      // Salva a preferência
+      localStorage.setItem("portal_theme", isDark ? "dark" : "light");
+    });
+  }
+
+  // Referências de Telas
+  const loginScreen = document.getElementById("login-screen");
+  const loadingScreen = document.getElementById("loading-screen");
+  const portalApp = document.getElementById("portal-app");
+
+  // =========================================================
+  // 1. LOGIN & LOADING
+  // =========================================================
+  const loginForm = document.getElementById("login-form");
+  const passInput = document.getElementById("pass-input");
+  const togglePassBtn = document.getElementById("toggle-pass");
+
+  togglePassBtn.addEventListener("click", () => {
+    const isPassword = passInput.type === "password";
+    passInput.type = isPassword ? "text" : "password";
+    togglePassBtn.innerHTML = isPassword
+      ? '<i data-lucide="eye-off"></i>'
+      : '<i data-lucide="eye"></i>';
+    lucide.createIcons();
+  });
+
+  document.getElementById("forgot-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    alert("Um link de redefinição de senha foi enviado para o seu e-mail institucional (@universidadereal.edu.br).");
+  });
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    loginScreen.classList.add("hidden");
+    loadingScreen.classList.remove("hidden");
+
+    const loadingBar = document.getElementById("loading-bar");
+    const loadingText = document.getElementById("loading-text");
+
+    setTimeout(() => {
+      loadingBar.style.width = "45%";
+    }, 150);
+
+    setTimeout(() => {
+      loadingBar.style.width = "85%";
+      loadingText.textContent = "Preparando seu ambiente acadêmico...";
+    }, 900);
+
+    setTimeout(() => {
+      loadingBar.style.width = "100%";
+    }, 1450);
+
+    setTimeout(() => {
+      loadingScreen.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+      initPortal();
+    }, 1850);
+  });
+
+  // =========================================================
+  // 2. INICIALIZAÇÃO DO PORTAL
+  // =========================================================
+  function initPortal() {
+    renderHome();
+    renderBoletim();
+    renderAulas("Segunda-feira");
+    renderBiblioteca();
+    renderCursos();
+    renderNotifications();
+    lucide.createIcons();
+  }
+
+  // =========================================================
+  // 3. NAVEGAÇÃO ENTRE PÁGINAS & SIDEBAR DRAWER
+  // =========================================================
+  const sidebarDrawer = document.getElementById("sidebar-drawer");
+  const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+  function openSidebar() {
+    sidebarDrawer.classList.add("open");
+    sidebarOverlay.classList.remove("hidden");
+  }
+
+  function closeSidebar() {
+    sidebarDrawer.classList.remove("open");
+    sidebarOverlay.classList.add("hidden");
+  }
+
+  document.getElementById("menu-toggle").addEventListener("click", openSidebar);
+  document.getElementById("close-sidebar").addEventListener("click", closeSidebar);
+  sidebarOverlay.addEventListener("click", closeSidebar);
+
+  function navigateTo(pageName) {
+    document.querySelectorAll(".page-view").forEach((view) => view.classList.add("hidden"));
+    const target = document.getElementById(`page-${pageName}`);
+    if (target) target.classList.remove("hidden");
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.page === pageName);
+    });
+
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+  });
+
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo(el.dataset.nav);
+    });
+  });
+
+  // =========================================================
+  // 4. BUSCA GLOBAL NO TOPO
+  // =========================================================
+  const searchInput = document.getElementById("global-search-input");
+  const searchDropdown = document.getElementById("search-dropdown");
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+      searchDropdown.classList.add("hidden");
+      return;
+    }
+
+    const matchedDisciplines = PORTAL_DATA.disciplines.filter((d) =>
+      d.name.toLowerCase().includes(query) || d.code.toLowerCase().includes(query)
+    );
+
+    const services = [
+      { label: "Boletim e Notas Parciais", page: "boletim" },
+      { label: "Horário Semanal de Aulas", page: "aulas" },
+      { label: "Biblioteca Virtual e Empréstimos", page: "biblioteca" },
+      { label: "Matriz Curricular do Curso", page: "cursos" }
+    ].filter((s) => s.label.toLowerCase().includes(query));
+
+    let html = "";
+
+    if (matchedDisciplines.length > 0) {
+      html += `<div class="search-cat-label">DISCIPLINAS</div>`;
+      matchedDisciplines.forEach((d) => {
+        html += `
+          <button class="search-result-item" data-go="boletim">
+            <i data-lucide="book" style="width:16px;height:16px;color:#0c182c;"></i>
+            <div>
+              <strong style="display:block;font-size:0.86rem;">${d.name}</strong>
+              <span style="font-size:0.75rem;color:#6b7280;">${d.code} · Média ${d.average}</span>
+            </div>
+          </button>`;
+      });
+    }
+
+    if (services.length > 0) {
+      html += `<div class="search-cat-label">SERVIÇOS E PÁGINAS</div>`;
+      services.forEach((s) => {
+        html += `
+          <button class="search-result-item" data-go="${s.page}">
+            <i data-lucide="arrow-up-right" style="width:16px;height:16px;color:#c59b27;"></i>
+            <span style="font-size:0.86rem;font-weight:500;">${s.label}</span>
+          </button>`;
+      });
+    }
+
+    if (!html) {
+      html = `<div class="search-empty">Nenhum resultado encontrado para "${searchInput.value}"</div>`;
+    }
+
+    searchDropdown.innerHTML = html;
+    searchDropdown.classList.remove("hidden");
+    lucide.createIcons();
+
+    searchDropdown.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo(btn.dataset.go);
+        searchDropdown.classList.add("hidden");
+        searchInput.value = "";
+      });
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".header-search")) {
+      searchDropdown.classList.add("hidden");
+    }
+    if (!e.target.closest(".notif-wrapper")) {
+      document.getElementById("notif-popover").classList.add("hidden");
+    }
+  });
+
+  // =========================================================
+  // 5. NOTIFICAÇÕES
+  // =========================================================
+  const notifToggle = document.getElementById("notif-toggle");
+  const notifPopover = document.getElementById("notif-popover");
+  const notifBadge = document.getElementById("notif-badge");
+
+  notifToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    notifPopover.classList.toggle("hidden");
+  });
+
+  function renderNotifications() {
+    const list = document.getElementById("notif-list");
+    const unreadCount = PORTAL_DATA.notifications.filter((n) => n.unread).length;
+    notifBadge.textContent = unreadCount;
+    notifBadge.classList.toggle("hidden", unreadCount === 0);
+
+    list.innerHTML = PORTAL_DATA.notifications
+      .map(
+        (n) => `
+      <div class="notif-item ${n.unread ? "unread" : ""}" data-id="${n.id}">
+        <span class="notif-dot" style="opacity:${n.unread ? 1 : 0}"></span>
+        <div>
+          <strong style="display:block;font-size:0.84rem;color:#11223d;">${n.title}</strong>
+          <span style="display:block;font-size:0.78rem;color:#4b5563;">${n.desc}</span>
+          <small style="font-size:0.7rem;color:#6b7280;">${n.time}</small>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    list.querySelectorAll(".notif-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const id = Number(item.dataset.id);
+        const found = PORTAL_DATA.notifications.find((n) => n.id === id);
+        if (found) found.unread = false;
+        renderNotifications();
+      });
+    });
+  }
+
+  document.getElementById("mark-all-read").addEventListener("click", () => {
+    PORTAL_DATA.notifications.forEach((n) => (n.unread = false));
+    renderNotifications();
+  });
+
+  // =========================================================
+  // 6. RENDERIZAÇÃO DAS PÁGINAS
+  // =========================================================
+  function renderHome() {
+    // Aulas de hoje (Segunda-feira)
+    const todayContainer = document.getElementById("home-today-classes");
+    todayContainer.innerHTML = PORTAL_DATA.schedule["Segunda-feira"]
+      .map(
+        (cls) => `
+      <div class="class-row">
+        <div class="time-col">
+          <strong style="display:block;font-size:0.9rem;color:#11223d;">${cls.start}</strong>
+          <span style="font-size:0.75rem;color:#6b7280;">${cls.end}</span>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <strong style="font-size:0.92rem;color:#11223d;">${cls.subject}</strong>
+            <span class="badge-status ${cls.statusClass}">${cls.status}</span>
+          </div>
+          <p style="font-size:0.8rem;color:#4b5563;margin-top:0.2rem;">${cls.location} · ${cls.professor}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    // Próximas entregas e provas
+    const upcomingContainer = document.getElementById("home-upcoming-list");
+    upcomingContainer.innerHTML = PORTAL_DATA.upcoming
+      .map(
+        (item) => `
+      <div class="upcoming-row" style="${item.urgent ? "border-left:3px solid #c59b27;" : ""}">
+        <div class="date-box">
+          <strong>${item.day}</strong>
+          <span>${item.month}</span>
+        </div>
+        <div style="flex:1;">
+          <strong style="display:block;font-size:0.88rem;color:#11223d;">${item.title}</strong>
+          <span style="font-size:0.78rem;color:#6b7280;">${item.discipline} · ${item.type}</span>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    // Resumo Notas e Frequência
+    const gradesGrid = document.getElementById("home-grades-grid");
+    gradesGrid.innerHTML = PORTAL_DATA.disciplines
+      .map((d) => {
+        const pct = Math.min(100, Math.round((d.absences / d.maxAbsences) * 100));
+        return `
+        <div class="grade-mini-card">
+          <div class="grade-mini-top">
+            <strong style="font-size:0.88rem;color:#11223d;">${d.name}</strong>
+            <span class="grade-pill ${d.badgeClass}">${d.average}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#6b7280;">
+            <span>Faltas: ${d.absences}/${d.maxAbsences}</span>
+            <span>${pct}% do limite</span>
+          </div>
+          <div class="progress-mini">
+            <div style="width:${pct}%;background:${d.barColor};"></div>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    // Mural de Avisos
+    document.getElementById("notice-board-list").innerHTML = PORTAL_DATA.notices
+      .map(
+        (n) => `
+      <div class="notice-item">
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem;">
+          <span style="font-size:0.68rem;font-weight:700;color:#c59b27;letter-spacing:0.06em;">${n.tag}</span>
+          <span style="font-size:0.75rem;color:#6b7280;">${n.date}</span>
+        </div>
+        <strong style="display:block;font-size:0.9rem;color:#11223d;">${n.title}</strong>
+        <p style="font-size:0.82rem;color:#4b5563;margin-top:0.15rem;">${n.desc}</p>
+      </div>`
+      )
+      .join("");
+
+    // Calendário Acadêmico (Novembro 2026)
+    const daysOfWeek = ["D", "S", "T", "Q", "Q", "S", "S"];
+    let calHtml = `<div style="font-weight:700;font-size:0.88rem;color:#11223d;">Novembro 2026</div><div class="calendar-grid">`;
+    daysOfWeek.forEach((dw) => (calHtml += `<div class="cal-day-name">${dw}</div>`));
+    for (let day = 1; day <= 30; day++) {
+      const isToday = day === 16;
+      const hasEvent = [19, 20, 21, 27].includes(day);
+      calHtml += `
+        <div class="cal-cell ${isToday ? "today" : ""}">
+          ${day}
+          ${hasEvent ? `<div class="cal-dot" style="background:${isToday ? "#fff" : "#c59b27"};"></div>` : ""}
+        </div>`;
+    }
+    calHtml += `</div>`;
+    document.getElementById("academic-calendar-widget").innerHTML = calHtml;
+  }
+
+  function renderBoletim() {
+    const tbody = document.getElementById("boletim-tbody");
+    tbody.innerHTML = PORTAL_DATA.disciplines
+      .map((d) => {
+        const pct = Math.round((d.absences / d.maxAbsences) * 100);
+        return `
+        <tr>
+          <td>
+            <strong style="display:block;color:#11223d;">${d.name}</strong>
+            <span style="font-size:0.76rem;color:#6b7280;">${d.code} · ${d.professor}</span>
+          </td>
+          <td>${d.p1}</td>
+          <td>${d.trabalho}</td>
+          <td>${d.p2}</td>
+          <td><strong>${d.average}</strong></td>
+          <td style="min-width:130px;">
+            <span style="font-size:0.8rem;">${d.absences} de ${d.maxAbsences}</span>
+            <div class="progress-mini">
+              <div style="width:${pct}%;background:${d.barColor};"></div>
+            </div>
+          </td>
+          <td><span class="badge-status ${d.badgeClass}">${d.status}</span></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderAulas(selectedDay) {
+    const classes = PORTAL_DATA.schedule[selectedDay] || [];
+    document.getElementById("day-summary-text").textContent = `${selectedDay} · ${classes.length} ${classes.length === 1 ? "aula programada" : "aulas programadas"}`;
+
+    document.getElementById("day-classes-container").innerHTML = classes
+      .map(
+        (c) => `
+      <div class="schedule-card">
+        <div class="schedule-time">
+          <strong>${c.start}</strong>
+          <span>até ${c.end}</span>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <h4 style="font-size:1.05rem;color:#11223d;">${c.subject}</h4>
+            <span class="badge-status ${c.statusClass}">${c.status}</span>
+          </div>
+          <p style="font-size:0.86rem;color:#4b5563;margin-top:0.3rem;">${c.professor} · <strong>${c.location}</strong></p>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  document.querySelectorAll(".day-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".day-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderAulas(tab.dataset.day);
+    });
+  });
+
+  function renderBiblioteca(filter = "") {
+    document.getElementById("my-loans-list").innerHTML = PORTAL_DATA.loans
+      .map(
+        (loan) => `
+      <div class="loan-item">
+        <div>
+          <strong style="display:block;font-size:0.92rem;color:#11223d;">${loan.title}</strong>
+          <span style="font-size:0.8rem;color:#6b7280;">${loan.author} · Devolução até <strong>${loan.dueDate}</strong></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span class="badge-status badge-green">${loan.status}</span>
+          <button class="btn-outline" onclick="alert('Empréstimo renovado por mais 14 dias!')">Renovar</button>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    const filteredBooks = PORTAL_DATA.catalog.filter(
+      (b) =>
+        b.title.toLowerCase().includes(filter.toLowerCase()) ||
+        b.author.toLowerCase().includes(filter.toLowerCase()) ||
+        b.area.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    document.getElementById("library-catalog-grid").innerHTML = filteredBooks
+      .map(
+        (b) => `
+      <div class="book-card">
+        <div>
+          <span style="font-size:0.72rem;font-weight:700;color:#c59b27;text-transform:uppercase;">${b.area}</span>
+          <h4 style="font-size:0.95rem;color:#11223d;margin:0.25rem 0;">${b.title}</h4>
+          <p style="font-size:0.82rem;color:#6b7280;">${b.author}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge-status ${b.available ? "badge-green" : "badge-amber"}">
+            ${b.available ? "Disponível" : "Emprestado"}
+          </span>
+          <button class="btn-outline" ${!b.available ? "disabled style='opacity:0.5;'" : ""} onclick="alert('Reserva confirmada! Retire na biblioteca em até 24h.')">
+            ${b.available ? "Reservar exemplar" : "Indisponível"}
+          </button>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  document.getElementById("library-search-input").addEventListener("input", (e) => {
+    renderBiblioteca(e.target.value);
+  });
+
+  function renderCursos() {
+    document.getElementById("curriculum-grid").innerHTML = PORTAL_DATA.curriculum
+      .map(
+        (block) => `
+      <div class="semester-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:#11223d;">${block.semester}</strong>
+          <span class="badge-status ${block.status === "Concluídos" ? "badge-green" : "badge-blue"}">${block.status}</span>
+        </div>
+        <ul>
+          ${block.subjects.map((s) => `<li>• ${s}</li>`).join("")}
+        </ul>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("other-courses-grid").innerHTML = PORTAL_DATA.otherCourses
+      .map(
+        (c) => `
+      <div class="other-course-card">
+        <div>
+          <span style="font-size:0.7rem;font-weight:700;color:#c59b27;">${c.type}</span>
+          <h4 style="font-size:0.96rem;color:#11223d;margin:0.3rem 0;">${c.title}</h4>
+          <p style="font-size:0.82rem;color:#4b5563;">${c.desc}</p>
+        </div>
+        <button class="btn-outline" onclick="alert('Solicitação de ementa e inscrição enviada!')">Ver detalhes</button>
+      </div>`
+      )
+      .join("");
+  }
+
+  // =========================================================
+  // 7. MODAL CARTEIRINHA DIGITAL & TIMER QR CODE
+  // =========================================================
+  const idCardModal = document.getElementById("id-card-modal");
+  let qrInterval = null;
+
+  function openIdModal() {
+    idCardModal.classList.remove("hidden");
+    let seconds = 30;
+    const countdownEl = document.getElementById("qr-countdown");
+    countdownEl.textContent = `${seconds}s`;
+
+    clearInterval(qrInterval);
+    qrInterval = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) seconds = 30;
+      countdownEl.textContent = `${seconds}s`;
+    }, 1000);
+  }
+
+  function closeIdModal() {
+    idCardModal.classList.add("hidden");
+    clearInterval(qrInterval);
+  }
+
+  document.getElementById("open-id-card").addEventListener("click", openIdModal);
+  document.getElementById("banner-id-card").addEventListener("click", openIdModal);
+  document.getElementById("close-id-modal").addEventListener("click", closeIdModal);
+
+ // 8. MODAL DE CONFIRMAÇÃO DE SAÍDA (LOGOUT)
+// =========================================================
+const logoutModal = document.getElementById("logout-modal");
+const confirmLogoutBtn = document.getElementById("confirma-logout");
+
+document.getElementById("open-logout-modal").addEventListener("click", () => {
+  closeSidebar();
+  logoutModal.classList.remove("hidden");
+});
+
+document.getElementById("cancel-logout").addEventListener("click", () => {
+  logoutModal.classList.add("hidden");
+});
+
+if (confirmLogoutBtn) {
+  confirmLogoutBtn.addEventListener("click", () => {
+  // 1. Fecha o modal de logout
+  logoutModal.classList.add("hidden");
+
+  // 2. Garante que a barra começa do 0 e anima para 100%
+  const loadingBar = document.getElementById("loading-bar");
+  if (loadingBar) {
+    loadingBar.style.transition = "width 0.4s ease-in-out";
+    loadingBar.style.width = "0%";
+    
+    // Pequeno atraso para o navegador registrar o 0% antes de ir para 100%
+    setTimeout(() => {
+      loadingBar.style.width = "100%";
+    }, 50);
+  }
+
+  // 3. Espera a barra completar a animação (500ms) para trocar as telas
+  setTimeout(() => {
+    const portalApp = document.getElementById("portal-app");
+    const loginScreen = document.getElementById("login-screen");
+
+    if (portalApp) portalApp.classList.add("hidden");
+    if (loginScreen) loginScreen.classList.remove("hidden");
+
+    // Reseta a barra após a troca
+    if (loadingBar) {
+      setTimeout(() => {
+        loadingBar.style.width = "0%";
+      }, 300);
+    }
+  }, 500);
+});
+}
+});
+// =========================================================
+// RESTAURA SESSÃO E ABRE A SEÇÃO CLICADA VINDAS DAS PÁGINAS N2
+// =========================================================
+window.addEventListener("DOMContentLoaded", function () {
+  var params = new URLSearchParams(window.location.search);
+
+  if (params.get("logout") === "1") {
+    sessionStorage.removeItem("portalLoggedIn");
+    return;
+  }
+
+  var loginForm = document.querySelector("form");
+  if (loginForm) {
+    loginForm.addEventListener("submit", function () {
+      sessionStorage.setItem("portalLoggedIn", "true");
+    });
+  }
+
+  var targetView = params.get("view");
+  if (targetView || sessionStorage.getItem("portalLoggedIn") === "true") {
+    sessionStorage.setItem("portalLoggedIn", "true");
+
+    // Esconde APENAS a tela de login (sem pegar containers do portal)
+    var loginBox = document.getElementById("login-screen") || document.getElementById("login-view") || document.querySelector(".login-container");
+    if (loginBox) {
+      loginBox.classList.add("hidden", "d-none");
+      loginBox.style.display = "none";
+    }
+
+    // Mostra o container principal do portal (removendo hidden / d-none)
+    var portalBox = document.getElementById("portal-screen") || document.getElementById("portal-view") || document.getElementById("portal-app") || document.querySelector(".portal-container, .app-shell");
+    if (portalBox) {
+      portalBox.classList.remove("hidden", "d-none");
+      portalBox.style.display = "";
+    }
+
+    if (targetView) {
+      var viewMap = {
+        inicio: ["início", "inicio"],
+        boletim: ["boletim"],
+        aulas: ["aulas"],
+        biblioteca: ["biblioteca"],
+        cursos: ["cursos"]
+      };
+
+      var keywords = viewMap[targetView.toLowerCase()] || [targetView.toLowerCase()];
+      var navCandidates = document.querySelectorAll("aside a, aside button, nav a, nav button, [data-view], [data-section], [data-tab]");
+
+      for (var i = 0; i < navCandidates.length; i++) {
+        var item = navCandidates[i];
+        var attr = (item.getAttribute("data-view") || item.getAttribute("data-section") || item.getAttribute("data-tab") || "").toLowerCase();
+        var text = (item.textContent || "").trim().toLowerCase();
+
+        var matched = keywords.some(function (kw) {
+          return attr === kw || text.indexOf(kw) !== -1;
+        });
+
+        if (matched) {
+          setTimeout(function (btn) {
+            btn.click();
+          }, 100, item);
+          break;
+        }
+      }
+    }
+  }
+});
+const PORTAL_DATA = {
+  student: {
+    name: "Vinicius de Lima Aguiar",
+    shortName: "Vinicius de Lima",
+    firstName: "Vinicius",
+    ra: "2023.1.04827",
+    course: "Engenharia de Software",
+    semester: "5º semestre",
+    shift: "Diurno",
+    validUntil: "31/07"
+  },
+
+  notifications: [
+    {
+      id: 1,
+      title: "Nota lançada em Arquitetura de Software",
+      desc: "Trabalho avaliativo: 9,0",
+      time: "Há 25 min",
+      unread: true
+    },
+    {
+      id: 2,
+      title: "Período de rematrícula aberto",
+      desc: "Confirme sua vaga até 04 de dez",
+      time: "Hoje, 08:30",
+      unread: true
+    },
+    {
+      id: 3,
+      title: "Mensalidade de novembro vence em 4 dias",
+      desc: "Desconto pontualidade válido até 20/11",
+      time: "Ontem",
+      unread: true
+    },
+    {
+      id: 4,
+      title: "Devolução de livro próxima",
+      desc: "Clean Architecture vence em 23 de nov",
+      time: "Há 2 dias",
+      unread: true
+    },
+    {
+      id: 5,
+      title: "Novo material disponível no AVA",
+      desc: "Sistemas Distribuídos — Aula 12",
+      time: "Há 3 dias",
+      unread: true
+    }
+  ],
+
+  disciplines: [
+    {
+      code: "ESW501",
+      name: "Arquitetura de Software",
+      professor: "Prof. Dr. Henrique Vasconcelos",
+      room: "Bloco B · Sala 204",
+      p1: "8,5",
+      trabalho: "9,0",
+      p2: "—",
+      average: "8,8",
+      absences: 4,
+      maxAbsences: 20,
+      status: "Aprovado parcial",
+      badgeClass: "badge-green",
+      barColor: "#15803d"
+    },
+    {
+      code: "ESW502",
+      name: "Sistemas Distribuídos",
+      professor: "Profa. Dra. Beatriz Nogueira",
+      room: "Lab. Redes · Sala 102",
+      p1: "7,2",
+      trabalho: "8,0",
+      p2: "—",
+      average: "7,6",
+      absences: 6,
+      maxAbsences: 20,
+      status: "No caminho",
+      badgeClass: "badge-blue",
+      barColor: "#1d4ed8"
+    },
+    {
+      code: "ESW503",
+      name: "Engenharia de Requisitos",
+      professor: "Prof. Me. Rafael Tavares",
+      room: "Bloco A · Sala 301",
+      p1: "9,0",
+      trabalho: "9,5",
+      p2: "—",
+      average: "9,3",
+      absences: 2,
+      maxAbsences: 16,
+      status: "Aprovado parcial",
+      badgeClass: "badge-green",
+      barColor: "#15803d"
+    },
+    {
+      code: "ESW504",
+      name: "Banco de Dados Avançado",
+      professor: "Prof. Dr. Carlos Eduardo Lima",
+      room: "Lab. Computação 3",
+      p1: "6,8",
+      trabalho: "7,5",
+      p2: "—",
+      average: "7,2",
+      absences: 8,
+      maxAbsences: 20,
+      status: "No caminho",
+      badgeClass: "badge-blue",
+      barColor: "#1d4ed8"
+    },
+    {
+      code: "ESW505",
+      name: "Qualidade e Testes de Software",
+      professor: "Profa. Ma. Juliana Ferraz",
+      room: "Bloco B · Sala 108",
+      p1: "5,4",
+      trabalho: "6,0",
+      p2: "—",
+      average: "5,7",
+      absences: 12,
+      maxAbsences: 16,
+      status: "Atenção",
+      badgeClass: "badge-amber",
+      barColor: "#b45309"
+    },
+    {
+      code: "ESW506",
+      name: "Interação Humano-Computador",
+      professor: "Profa. Dra. Camila Duarte",
+      room: "Estúdio UX · Sala 210",
+      p1: "8,0",
+      trabalho: "8,8",
+      p2: "—",
+      average: "8,4",
+      absences: 2,
+      maxAbsences: 16,
+      status: "Aprovado parcial",
+      badgeClass: "badge-green",
+      barColor: "#15803d"
+    }
+  ],
+
+  schedule: {
+    "Segunda-feira": [
+      {
+        start: "08:00",
+        end: "09:40",
+        subject: "Arquitetura de Software",
+        professor: "Prof. Dr. Henrique Vasconcelos",
+        location: "Bloco B · Sala 204",
+        status: "Em andamento",
+        statusClass: "badge-green"
+      },
+      {
+        start: "10:00",
+        end: "11:40",
+        subject: "Sistemas Distribuídos",
+        professor: "Profa. Dra. Beatriz Nogueira",
+        location: "Lab. Redes · Sala 102",
+        status: "Próxima aula",
+        statusClass: "badge-blue"
+      }
+    ],
+    "Terça-feira": [
+      {
+        start: "08:00",
+        end: "09:40",
+        subject: "Engenharia de Requisitos",
+        professor: "Prof. Me. Rafael Tavares",
+        location: "Bloco A · Sala 301",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      },
+      {
+        start: "10:00",
+        end: "11:40",
+        subject: "Banco de Dados Avançado",
+        professor: "Prof. Dr. Carlos Eduardo Lima",
+        location: "Lab. Computação 3",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      }
+    ],
+    "Quarta-feira": [
+      {
+        start: "08:00",
+        end: "09:40",
+        subject: "Qualidade e Testes de Software",
+        professor: "Profa. Ma. Juliana Ferraz",
+        location: "Bloco B · Sala 108",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      },
+      {
+        start: "10:00",
+        end: "11:40",
+        subject: "Interação Humano-Computador",
+        professor: "Profa. Dra. Camila Duarte",
+        location: "Estúdio UX · Sala 210",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      }
+    ],
+    "Quinta-feira": [
+      {
+        start: "08:00",
+        end: "09:40",
+        subject: "Arquitetura de Software",
+        professor: "Prof. Dr. Henrique Vasconcelos",
+        location: "Bloco B · Sala 204",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      },
+      {
+        start: "10:00",
+        end: "11:40",
+        subject: "Banco de Dados Avançado",
+        professor: "Prof. Dr. Carlos Eduardo Lima",
+        location: "Lab. Computação 3",
+        status: "Confirmada",
+        statusClass: "badge-blue"
+      }
+    ],
+    "Sexta-feira": [
+      {
+        start: "08:00",
+        end: "11:40",
+        subject: "Projeto Integrador V",
+        professor: "Prof. Dr. Henrique Vasconcelos",
+        location: "Lab. Inovação · Sala 305",
+        status: "Oficina prática",
+        statusClass: "badge-green"
+      }
+    ]
+  },
+
+  upcoming: [
+    {
+      day: "19",
+      month: "NOV",
+      title: "Entrega do protótipo de alta fidelidade",
+      discipline: "Interação Humano-Computador",
+      type: "Trabalho",
+      urgent: true
+    },
+    {
+      day: "21",
+      month: "NOV",
+      title: "Lista prática de Microsserviços e gRPC",
+      discipline: "Sistemas Distribuídos",
+      type: "Atividade AVA",
+      urgent: true
+    },
+    {
+      day: "27",
+      month: "NOV",
+      title: "Prova Oficial P2 — Padrões Arquiteturais",
+      discipline: "Arquitetura de Software",
+      type: "Avaliação",
+      urgent: false
+    },
+    {
+      day: "02",
+      month: "DEZ",
+      title: "Prova Oficial P2 — Testes Automatizados",
+      discipline: "Qualidade e Testes de Software",
+      type: "Avaliação",
+      urgent: false
+    }
+  ],
+
+  notices: [
+    {
+      tag: "REITORIA",
+      title: "Calendário de avaliações finais do 2º semestre",
+      desc: "Confira as datas das provas substitutivas e exames finais no portal.",
+      date: "14 de nov"
+    },
+    {
+      tag: "COORDENAÇÃO",
+      title: "Semana Acadêmica de Tecnologia e Inovação",
+      desc: "Inscrições abertas para minicursos e palestras com emissão de horas complementares.",
+      date: "11 de nov"
+    },
+    {
+      tag: "BIBLIOTECA",
+      title: "Horário estendido durante o período de provas",
+      desc: "Funcionamento das 07h30 às 22h30 de segunda a sexta-feira.",
+      date: "08 de nov"
+    }
+  ],
+
+  loans: [
+    {
+      title: "Clean Architecture: A Craftsman's Guide to Software Structure",
+      author: "Robert C. Martin",
+      dueDate: "23 de nov de 2026",
+      status: "No prazo"
+    },
+    {
+      title: "Designing Data-Intensive Applications",
+      author: "Martin Kleppmann",
+      dueDate: "29 de nov de 2026",
+      status: "No prazo"
+    }
+  ],
+
+  catalog: [
+    {
+      title: "Domain-Driven Design: Atacando as Complexidades no Coração do Software",
+      author: "Eric Evans",
+      area: "Arquitetura de Software",
+      available: true
+    },
+    {
+      title: "Refactoring: Improving the Design of Existing Code",
+      author: "Martin Fowler",
+      area: "Engenharia de Software",
+      available: true
+    },
+    {
+      title: "Don't Make Me Think, Revisited",
+      author: "Steve Krug",
+      area: "UX & Design",
+      available: false
+    },
+    {
+      title: "Sistemas Operacionais Modernos",
+      author: "Andrew S. Tanenbaum",
+      area: "Infraestrutura",
+      available: true
+    }
+  ],
+
+  curriculum: [
+    {
+      semester: "1º ao 4º Semestre",
+      status: "Concluídos",
+      subjects: [
+        "Algoritmos e Estrutura de Dados",
+        "Programação Orientada a Objetos",
+        "Modelagem de Banco de Dados",
+        "Engenharia de Software I e II"
+      ]
+    },
+    {
+      semester: "5º Semestre (Atual)",
+      status: "Em curso",
+      subjects: [
+        "Arquitetura de Software",
+        "Sistemas Distribuídos",
+        "Engenharia de Requisitos",
+        "Banco de Dados Avançado",
+        "Qualidade e Testes de Software",
+        "Interação Humano-Computador"
+      ]
+    },
+    {
+      semester: "6º Semestre",
+      status: "Próximo",
+      subjects: [
+        "DevOps e Integração Contínua",
+        "Segurança da Informação",
+        "Computação em Nuvem",
+        "Gestão Ágil de Projetos"
+      ]
+    },
+    {
+      semester: "7º e 8º Semestre",
+      status: "Futuros",
+      subjects: [
+        "Inteligência Artificial Aplicada",
+        "Governança de TI",
+        "Trabalho de Conclusão de Curso (TCC I e II)",
+        "Estágio Supervisionado"
+      ]
+    }
+  ],
+
+  otherCourses: [
+    {
+      type: "EXTENSÃO · 40H",
+      title: "Arquitetura Cloud & Kubernetes na Prática",
+      desc: "Implantação de clusters escaláveis e observabilidade em ambientes produtivos."
+    },
+    {
+      type: "PÓS-GRADUAÇÃO · 360H",
+      title: "Especialização em Engenharia de Dados e IA",
+      desc: "Pipelines distribuídos, engenharia de features e modelos generativos."
+    },
+    {
+      type: "EXTENSÃO · 20H",
+      title: "Design Systems e Acessibilidade Digital",
+      desc: "Construção de bibliotecas de componentes escaláveis seguindo padrões WCAG."
+    }
+  ]
+};
+window.addEventListener("click", function (e) {
+  // 1. ABRIR / FECHAR MENU SANDUÍCHE (3 BARRINHAS)
+  var menuBtn = e.target.closest("#n2-menu-toggle");
+  var drawer = document.getElementById("n2-drawer");
+  var backdrop = document.getElementById("n2-backdrop");
+
+  if (menuBtn && drawer && backdrop) {
+    e.preventDefault();
+    var willOpen = !drawer.classList.contains("is-open");
+    drawer.classList.toggle("is-open", willOpen);
+    backdrop.classList.toggle("is-open", willOpen);
+    return;
+  }
+
+  // Fechar no X ou clicando fora (backdrop)
+  if ((e.target.closest("#n2-drawer-close") || e.target === backdrop) && drawer && backdrop) {
+    e.preventDefault();
+    drawer.classList.remove("is-open");
+    backdrop.classList.remove("is-open");
+    return;
+  }
+
+  // 2. ALTERNAR TEMA LIGHT <-> DARK
+  var themeBtn = e.target.closest("#n2-theme-toggle");
+  if (themeBtn) {
+    e.preventDefault();
+    var isDark = document.body.classList.contains("dark-mode");
+    if (isDark) {
+      document.body.classList.remove("dark-mode");
+      document.body.classList.add("light-mode");
+      document.documentElement.setAttribute("data-bs-theme", "light");
+      localStorage.setItem("portal-theme", "light");
+    } else {
+      document.body.classList.add("dark-mode");
+      document.body.classList.remove("light-mode");
+      document.documentElement.setAttribute("data-bs-theme", "dark");
+      localStorage.setItem("portal-theme", "dark");
+    }
+  }
+}, true);
+
+window.addEventListener("DOMContentLoaded", function () {
+  // Restaura tema salvo
+  var saved = localStorage.getItem("portal-theme");
+  if (saved === "dark") {
+    document.body.classList.add("dark-mode");
+    document.body.classList.remove("light-mode");
+    document.documentElement.setAttribute("data-bs-theme", "dark");
+  } else {
+    document.body.classList.remove("dark-mode");
+    document.body.classList.add("light-mode");
+    document.documentElement.setAttribute("data-bs-theme", "light");
+  }
+
+  // Tooltips Bootstrap
+  if (window.bootstrap && typeof window.bootstrap.Tooltip === "function") {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+      window.bootstrap.Tooltip.getOrCreateInstance(el);
+    });
+  }
+
+  // Feedback dos Modais
+  [
+    ["form-inscricao-evento", "feedback-inscricao"],
+    ["form-novo-protocolo", "feedback-protocolo"],
+    ["form-enviar-certificado", "feedback-certificado"]
+  ].forEach(function (pair) {
+    var form = document.getElementById(pair[0]);
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var box = document.getElementById(pair[1]);
+        if (box) box.classList.remove("d-none");
+      });
+    }
+  });
+});
+sessionStorage.setItem("portalLoggedIn", "true");
+
+window.addEventListener("click", function (e) {
+  var logoutLink = e.target.closest(".n2-drawer-logout");
+  if (logoutLink) {
+    sessionStorage.removeItem("portalLoggedIn");
+  }
+}, true);
