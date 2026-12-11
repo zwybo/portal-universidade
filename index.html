@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atendimento ao Aluno — Universidade Real</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+  <link rel="stylesheet" href="css/n2-pages.css" />
+</head>
+<body>
+
+  <!-- MENU LATERAL (DRAWER) -->
+  <div id="n2-backdrop" class="n2-backdrop"></div>
+    <aside id="n2-drawer" class="n2-drawer" aria-label="Menu principal">
+  <div>
+    <div class="n2-drawer-header">
+      <button type="button" id="n2-drawer-close" class="btn btn-sm btn-link text-secondary p-1" aria-label="Fechar menu">✕</button>
+      <img src="assets/brasao.png" alt="Brasão Universidade Real" width="52" height="52" class="mb-2" onerror="this.style.display='none'" />
+      <div class="fw-bold" style="font-size: 0.98rem;">Vinícius de Lima</div>
+      <div class="text-muted" style="font-size: 0.78rem;">RA 2023.1.04827</div>
+    </div>
+
+    <nav class="n2-drawer-nav">
+      <a href="index.html" class="n2-drawer-link">🏠 Início</a>
+      <a href="index.html#boletim" class="n2-drawer-link">📄 Boletim</a>
+      <a href="index.html#aulas" class="n2-drawer-link">📅 Aulas</a>
+      <a href="index.html#biblioteca" class="n2-drawer-link">📖 Biblioteca</a>
+      <a href="index.html#cursos" class="n2-drawer-link">🎓 Cursos</a>
+
+      <hr class="my-2 opacity-25" />
+
+      <a href="campus.html" class="n2-drawer-link active">🏛️ Campus &amp; Eventos</a>
+      <a href="atendimento.html" class="n2-drawer-link">🎧 Atendimento</a>
+      <a href="progresso.html" class="n2-drawer-link">📈 Progresso &amp; Extensão</a>
+    </nav>
+  </div>
+
+  <div class="n2-drawer-footer">
+    <a href="index.html" class="n2-drawer-logout">↪ Sair</a>
+  </div>
+</aside>
+
+  <!-- NAVBAR COM BUTTON GROUP -->
+  <nav class="navbar navbar-expand-lg sticky-top n2-topbar px-3 py-2">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center gap-2">
+        <button id="n2-menu-toggle" class="n2-burger-btn" type="button" aria-label="Abrir menu" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Abrir menu de navegação">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+         <a class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none py-0" href="index.html">
+  <img src="assets/brasao.png" alt="Brasão Universidade Real" width="32" height="32" class="d-inline-block align-text-top" onerror="this.style.display='none'" />
+  <span class="d-flex flex-column lh-1">
+    <span class="fw-bold" style="font-size: 0.98rem;">Universidade Real</span>
+    <small class="text-muted text-uppercase fw-semibold" style="font-size: 0.62rem; letter-spacing: 0.08em; margin-top: 2px;">Portal do Aluno</small>
+  </span>
+</a>
+      </div>
+
+      <div class="btn-group my-2 my-lg-0" role="group" aria-label="Navegação entre módulos">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">Portal</a>
+        <a href="campus.html" class="btn btn-outline-secondary btn-sm">Campus e Eventos</a>
+        <a href="atendimento.html" class="btn btn-warning btn-sm fw-semibold active" aria-current="page">Atendimento</a>
+        <a href="progresso.html" class="btn btn-outline-secondary btn-sm">Progresso</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Setor de Suporte
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#canais-atendimento">Secretaria Acadêmica</a></li>
+            <li><a class="dropdown-item" href="#canais-atendimento">Suporte de TI & Portal</a></li>
+            <li><a class="dropdown-item" href="#canais-atendimento">Financeiro e Bolsas</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="progresso.html">Consultar Aproveitamento</a></li>
+          </ul>
+        </div>
+
+        <button id="n2-theme-toggle" class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Alternar tema Claro / Escuro">
+          🌓
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+      <div>
+        <span class="text-uppercase fw-semibold" style="color: var(--n2-accent); font-size: 0.78rem; letter-spacing: 0.08em;">
+          CENTRAL DE RELACIONAMENTO
+        </span>
+        <h1 class="h2 fw-bold mb-1">Atendimento ao Aluno</h1>
+        <p class="text-muted mb-0">Abra protocolos digitais, solicite declarações e acompanhe o SLA de resposta dos setores.</p>
+      </div>
+      <button type="button" class="btn btn-warning fw-semibold" data-bs-toggle="modal" data-bs-target="#modalNovoProtocolo">
+        + Novo Protocolo
+      </button>
+    </div>
+
+    <!-- CARROSSEL DE ORIENTAÇÕES -->
+    <div id="carouselAtendimento" class="carousel slide mb-5 shadow" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselAtendimento" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselAtendimento" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselAtendimento" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner rounded-4">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Secretaria Digital" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-warning text-dark mb-1">100% Online</span>
+            <h5 class="fw-bold mb-1">Secretaria Acadêmica Digital</h5>
+            <p class="mb-0 small">Emita histórico escolar, declaração de vínculo e aproveitamento de disciplinas sem filas.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Suporte Técnico TI" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-primary mb-1">Helpdesk TI</span>
+            <h5 class="fw-bold mb-1">Suporte Técnico aos Laboratórios e Portal</h5>
+            <p class="mb-0 small">Redefinição de acesso institucional, licenças de software e Wi-Fi acadêmico.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Núcleo de Apoio" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-success mb-1">Acolhimento</span>
+            <h5 class="fw-bold mb-1">Núcleo de Apoio Psicopedagógico e Carreira</h5>
+            <p class="mb-0 small">Orientação de estudos, mentoria acadêmica e validação de contratos de estágio.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselAtendimento" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselAtendimento" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
+
+    <!-- GRID DE CANAIS DE ATENDIMENTO (3 CARDS) -->
+    <div id="canais-atendimento" class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Canais de Atendimento e SLA</h2>
+      <span class="text-muted small">Horário: Seg a Sex, 08h às 21h</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">Secretaria</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Prazo médio de resposta: até 24h úteis">⏱️ SLA 24h</span>
+            </div>
+            <h5 class="card-title fw-bold">Documentos e Matrícula</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Solicitação de histórico oficial, trancamento, revisão de notas e emissão de carteira estudantil.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Índice de resolução no prazo</span>
+                <span class="fw-semibold">94%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="SLA Secretaria" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-warning text-dark" style="width: 94%;">94% concluído</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalNovoProtocolo">
+              Abrir solicitação
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">Suporte TI</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Atendimento prioritário em até 4h">⚡ SLA 4h</span>
+            </div>
+            <h5 class="card-title fw-bold">Acesso, E-mail e Sistemas</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Problemas de login no portal, acesso ao GitHub Education, licenças JetBrains e rede institucional.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Índice de resolução no prazo</span>
+                <span class="fw-semibold">98%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="SLA TI" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-primary" style="width: 98%;">98% concluído</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalNovoProtocolo">
+              Reportar problema
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">Coordenação</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Atendimento presencial ou via videochamada">📅 Agendado</span>
+            </div>
+            <h5 class="card-title fw-bold">Estágios e Coordenação de Curso</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Assinatura de termo de compromisso de estágio, aproveitamento de horas e orientação acadêmica.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Índice de resolução no prazo</span>
+                <span class="fw-semibold">88%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="SLA Coordenação" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-success" style="width: 88%;">88% concluído</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalNovoProtocolo">
+              Agendar atendimento
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE ABERTURA DE PROTOCOLO -->
+  <div class="modal fade" id="modalNovoProtocolo" tabindex="-1" aria-labelledby="modalProtocoloLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold" id="modalProtocoloLabel">Abrir Novo Protocolo de Atendimento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-novo-protocolo">
+            <div class="mb-3">
+              <label for="setorAtendimento" class="form-label small fw-semibold">Setor Destinatário</label>
+              <select class="form-select" id="setorAtendimento" required>
+                <option value="Secretaria Acadêmica">Secretaria Acadêmica</option>
+                <option value="Suporte de TI">Suporte de TI</option>
+                <option value="Coordenação de Curso">Coordenação de Curso</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="assuntoProtocolo" class="form-label small fw-semibold">Assunto</label>
+              <input type="text" class="form-control" id="assuntoProtocolo" placeholder="Ex.: Declaração de matrícula atualizada" required />
+            </div>
+            <div class="mb-3">
+              <label for="descricaoProtocolo" class="form-label small fw-semibold">Descrição detalhada</label>
+              <textarea class="form-control" id="descricaoProtocolo" rows="3" placeholder="Descreva sua solicitação..." required></textarea>
+            </div>
+            <div id="feedback-protocolo" class="alert alert-success py-2 small d-none" role="alert">
+              Protocolo #2026-8841 registrado com sucesso! Acompanhe pelo seu e-mail institucional.
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Fechar</button>
+          <button type="submit" form="form-novo-protocolo" class="btn btn-warning btn-sm fw-semibold">Enviar Protocolo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/n2-shell.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus e Eventos — Universidade Real</title>
+
+  <!-- Bootstrap 5.3.9 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Estilos do Portal + N2 -->
+  <link rel="stylesheet" href="css/portal.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/n2-pages.css" />
+</head>
+<body>
+
+  <!-- MENU LATERAL (DRAWER) SINCRONIZADO -->
+  <div id="n2-backdrop" class="n2-backdrop"></div>
+   <aside id="n2-drawer" class="n2-drawer" aria-label="Menu principal">
+  <div>
+    <div class="n2-drawer-header">
+      <button type="button" id="n2-drawer-close" class="btn btn-sm btn-link text-secondary p-1" aria-label="Fechar menu">✕</button>
+      <img src="assets/brasao.png" alt="Brasão Universidade Real" width="52" height="52" class="mb-2" onerror="this.style.display='none'" />
+      <div class="fw-bold" style="font-size: 0.98rem;">Vinícius de Lima</div>
+      <div class="text-muted" style="font-size: 0.78rem;">RA 2023.1.04827</div>
+    </div>
+
+    <nav class="n2-drawer-nav">
+      <a href="index.html" class="n2-drawer-link">🏠 Início</a>
+      <a href="index.html#boletim" class="n2-drawer-link">📄 Boletim</a>
+      <a href="index.html#aulas" class="n2-drawer-link">📅 Aulas</a>
+      <a href="index.html#biblioteca" class="n2-drawer-link">📖 Biblioteca</a>
+      <a href="index.html#cursos" class="n2-drawer-link">🎓 Cursos</a>
+
+      <hr class="my-2 opacity-25" />
+
+      <a href="campus.html" class="n2-drawer-link active">🏛️ Campus &amp; Eventos</a>
+      <a href="atendimento.html" class="n2-drawer-link">🎧 Atendimento</a>
+      <a href="progresso.html" class="n2-drawer-link">📈 Progresso &amp; Extensão</a>
+    </nav>
+  </div>
+
+  <div class="n2-drawer-footer">
+    <a href="index.html" class="n2-drawer-logout">↪ Sair</a>
+  </div>
+</aside>
+
+  <!-- NAVBAR BOOTSTRAP COM BUTTON GROUP (REQUISITO 3) -->
+  <nav class="navbar navbar-expand-lg sticky-top n2-topbar px-3 py-2">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center gap-2">
+        <!-- Botão 3 barrinhas -->
+        <button id="n2-menu-toggle" class="n2-burger-btn" type="button" aria-label="Abrir menu" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Abrir menu de navegação">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+         <a class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none py-0" href="index.html">
+  <img src="assets/brasao.png" alt="Brasão Universidade Real" width="32" height="32" class="d-inline-block align-text-top" onerror="this.style.display='none'" />
+  <span class="d-flex flex-column lh-1">
+    <span class="fw-bold" style="font-size: 0.98rem;">Universidade Real</span>
+    <small class="text-muted text-uppercase fw-semibold" style="font-size: 0.62rem; letter-spacing: 0.08em; margin-top: 2px;">Portal do Aluno</small>
+  </span>
+</a>
+      </div>
+
+      <!-- Button Group de Navegação entre páginas -->
+      <div class="btn-group my-2 my-lg-0" role="group" aria-label="Navegação entre módulos">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">Portal</a>
+        <a href="campus.html" class="btn btn-warning btn-sm fw-semibold active" aria-current="page">Campus e Eventos</a>
+        <a href="atendimento.html" class="btn btn-outline-secondary btn-sm">Atendimento</a>
+        <a href="progresso.html" class="btn btn-outline-secondary btn-sm">Progresso</a>
+      </div>
+
+      <!-- Dropdown de Ações Rápidas + Tema (REQUISITO 9) -->
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Filtrar Campus
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#eventos-destaque">Todos os Campi</a></li>
+            <li><a class="dropdown-item" href="#eventos-destaque">Campus Central</a></li>
+            <li><a class="dropdown-item" href="#eventos-destaque">Polo Tecnológico</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="atendimento.html">Agendar Visita Guiada</a></li>
+          </ul>
+        </div>
+
+        <button id="n2-theme-toggle" class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Alternar tema Claro / Escuro">
+          🌓
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL COM GRID SYSTEM (REQUISITO 4) -->
+  <main class="container py-4">
+
+    <!-- Cabeçalho da Seção -->
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+      <div>
+        <span class="text-uppercase fw-semibold" style="color: var(--n2-accent); font-size: 0.78rem; letter-spacing: 0.08em;">
+          VIDA ACADÊMICA & INFRAESTRUTURA
+        </span>
+        <h1 class="h2 fw-bold mb-1">Campus e Eventos</h1>
+        <p class="text-muted mb-0">Explore os espaços da Universidade Real, semanas acadêmicas e workshops com horas complementares.</p>
+      </div>
+      <button type="button" class="btn btn-warning fw-semibold" data-bs-toggle="modal" data-bs-target="#modalInscricaoEvento">
+        + Inscrever-se em Evento
+      </button>
+    </div>
+
+    <!-- CARROSSEL BOOTSTRAP (REQUISITO 2) -->
+    <div id="carouselCampus" class="carousel slide mb-5 shadow" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselCampus" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselCampus" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselCampus" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner rounded-4">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Biblioteca Central Universidade Real" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-warning text-dark mb-1">Campus Central</span>
+            <h5 class="fw-bold mb-1">Biblioteca Central & Salas de Estudo 24h</h5>
+            <p class="mb-0 small">Acervo digital integrado, cabines individuais silenciosas e laboratórios de pesquisa.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Semana de Tecnologia e Inovação" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-primary mb-1">Evento Oficial</span>
+            <h5 class="fw-bold mb-1">TechWeek — Maratona de Desenvolvimento Ágil</h5>
+            <p class="mb-0 small">Palestras, hackathons e oficinas práticas valendo até 20h complementares.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Auditório Principal" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-success mb-1">Auditório Magna</span>
+            <h5 class="fw-bold mb-1">Simpósio de Engenharia de Software e IA</h5>
+            <p class="mb-0 small">Encontros com pesquisadores e empresas parceiras para programas de estágio.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselCampus" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselCampus" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
+
+    <!-- GRID DE CARDS DE EVENTOS E ESPAÇOS (REQUISITOS 4, 5, 7 e 8) -->
+    <div id="eventos-destaque" class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Próximos Eventos e Ocupação</h2>
+      <span class="text-muted small">Atualizado em tempo real</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">15 Dez · 19:00</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Certificado válido para atividades complementares">🏅 +10h AC</span>
+            </div>
+            <h5 class="card-title fw-bold">Workshop: Bootstrap & UI Responsiva</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Construção prática de interfaces modernas, sistemas de grid e acessibilidade para portais acadêmicos.
+            </p>
+
+            <!-- Progress Bar com Label (REQUISITO 8) -->
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Vagas preenchidas</span>
+                <span class="fw-semibold">34 / 40</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Ocupação do workshop" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-warning text-dark" style="width: 85%;">85% ocupado</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalInscricaoEvento">
+              Garantir vaga
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">18 Dez · 14:00</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Laboratório 04 - Bloco B">📍 Lab 04</span>
+            </div>
+            <h5 class="card-title fw-bold">Clube de Algoritmos & Estruturas de Dados</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Resolução colaborativa de problemas em C e Java, preparação para maratonas de programação e entrevistas técnicas.
+            </p>
+
+            <!-- Progress Bar com Label -->
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Vagas preenchidas</span>
+                <span class="fw-semibold">18 / 30</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Ocupação do clube" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-primary" style="width: 60%;">60% ocupado</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalInscricaoEvento">
+              Garantir vaga
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">20 Dez · 09:00</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Auditório Central - Entrada franca">🎟️ Aberto</span>
+            </div>
+            <h5 class="card-title fw-bold">Feira de Estágios & Projetos de Extensão</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Apresentação dos projetos desenvolvidos pelos alunos e conexão direta com oportunidades de estágio em TI.
+            </p>
+
+            <!-- Progress Bar com Label -->
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Vagas preenchidas</span>
+                <span class="fw-semibold">45 / 100</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Ocupação da feira" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-success" style="width: 45%;">45% ocupado</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalInscricaoEvento">
+              Garantir vaga
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE INSCRIÇÃO EM EVENTO (REQUISITO 6) -->
+  <div class="modal fade" id="modalInscricaoEvento" tabindex="-1" aria-labelledby="modalInscricaoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold" id="modalInscricaoLabel">Confirmar Inscrição no Evento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-inscricao-evento">
+            <div class="mb-3">
+              <label for="selectEvento" class="form-label small fw-semibold">Selecione o Evento</label>
+              <select class="form-select" id="selectEvento" required>
+                <option value="Workshop: Bootstrap & UI Responsiva">Workshop: Bootstrap & UI Responsiva (+10h)</option>
+                <option value="Clube de Algoritmos & Estruturas de Dados">Clube de Algoritmos & Estruturas de Dados (+8h)</option>
+                <option value="Feira de Estágios & Projetos de Extensão">Feira de Estágios & Projetos de Extensão (+12h)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="matriculaAluno" class="form-label small fw-semibold">Matrícula do Aluno</label>
+              <input type="text" class="form-control" id="matriculaAluno" value="2026104829" required />
+            </div>
+            <div id="feedback-inscricao" class="alert alert-success py-2 small d-none" role="alert">
+              Inscrição confirmada! O comprovante foi enviado para o seu painel.
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" form="form-inscricao-evento" class="btn btn-warning btn-sm fw-semibold">Confirmar Presença</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.9 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/n2-shell.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universidade Real — Portal do Aluno</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+  <link rel="stylesheet" href="css/n2-pages.css" />
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- =========================================================
+       TELA 1: LOGIN
+  ========================================================= -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-hero">
+      <span class="login-hero-tag">PORTAL ACADÊMICO</span>
+      <div class="login-hero-content">
+        <h1>Tudo o que a sua vida acadêmica precisa, em um só lugar.</h1>
+        <p>Aulas, notas, financeiro e secretaria digital da Universidade Real, disponíveis a qualquer hora.</p>
+      </div>
+      <div class="login-hero-footer">Conhecimento · Ética · Transformação</div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="login-brand">
+        <img src="assets/brasao.png" alt="Brasão Universidade Real" />
+        <h2>Universidade Real</h2>
+        <p>Acesse o sistema com seus dados institucionais</p>
+      </div>
+
+      <form id="login-form" class="login-card">
+        <div class="form-group">
+          <label for="ra-input">Matrícula (RA) ou usuário</label>
+          <div class="input-wrapper">
+            <i data-lucide="user" class="icon-left"></i>
+            <input type="text" id="ra-input" placeholder="Ex.: 2023.1.04827" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pass-input">Senha</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock" class="icon-left"></i>
+            <input type="password" id="pass-input" placeholder="Digite sua senha" required />
+            <button type="button" id="toggle-pass" class="toggle-password" aria-label="Mostrar senha">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-full">
+          <span>Acessar o sistema</span>
+          <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+        </button>
+
+        <a href="#" class="forgot-link" id="forgot-link">Esqueci minha senha</a>
+      </form>
+
+      <div class="login-restricted-note">
+        <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <span>Acesso restrito a docentes, administradores e discentes regularmente matriculados.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: LOADING (TRANSIÇÃO)
+  ========================================================= -->
+  <section id="loading-screen" class="loading-screen hidden">
+    <img src="assets/brasao.png" alt="Brasão Universidade Real" width="90" />
+    <h2>Universidade Real</h2>
+    <div class="progress-track">
+      <div id="loading-bar" class="progress-fill"></div>
+    </div>
+    <p id="loading-text" class="loading-status">Validando suas credenciais...</p>
+  </section>
+
+  <!-- =========================================================
+       TELA 3: PORTAL DO ALUNO (ÁREA LOGADA)
+  ========================================================= -->
+  <div id="portal-app" class="portal-app hidden">
+
+    <!-- HEADER SUPERIOR -->
+    <header class="top-header">
+      <div class="header-left">
+        <button id="menu-toggle" class="icon-btn" aria-label="Abrir menu">
+          <i data-lucide="menu"></i>
+        </button>
+
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema">
+  <i data-lucide="moon"></i>
+</button>
+
+        <div class="header-brand" data-nav="inicio">
+          <img src="assets/brasao.png" alt="Brasão" />
+          <div>
+            <strong>Universidade Real</strong>
+            <span>PORTAL DO ALUNO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Busca Global -->
+      <div class="header-search">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="global-search-input" placeholder="Buscar disciplinas, serviços ou documentos" autocomplete="off" />
+        </div>
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- Ações Direita -->
+      <div class="header-right">
+        <button id="open-id-card" class="btn-carteirinha">
+          <i data-lucide="id-card" style="width:17px;height:17px;"></i>
+          <span>Carteirinha</span>
+        </button>
+
+        <div class="notif-wrapper">
+          <button id="notif-toggle" class="icon-btn notif-btn" aria-label="Notificações">
+            <i data-lucide="bell"></i>
+            <span id="notif-badge" class="notif-badge">5</span>
+          </button>
+
+          <!-- Popover Notificações -->
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-header">
+              <strong>Notificações</strong>
+              <button id="mark-all-read" class="text-link-sm">Marcar todas como lidas</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+          </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Vinícius de Lima" class="user-avatar" />
+      </div>
+    </header>
+
+    <!-- DRAWER LATERAL (SIDEBAR) -->
+    <div id="sidebar-overlay" class="drawer-overlay hidden"></div>
+    <aside id="sidebar-drawer" class="sidebar-drawer">
+      <div class="sidebar-top">
+        <button id="close-sidebar" class="icon-btn close-drawer-btn" aria-label="Fechar menu">
+          <i data-lucide="x"></i>
+        </button>
+        <img src="assets/brasao.png" alt="Brasão Universidade Real" class="sidebar-crest" width="70" />
+        <strong class="sidebar-user-name">Vinícius de Lima</strong>
+        <span class="sidebar-user-ra">RA 2023.1.04827</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="inicio">
+          <i data-lucide="home"></i>
+          <span>Início</span>
+        </button>
+        <button class="nav-item" data-page="boletim">
+          <i data-lucide="file-spreadsheet"></i>
+          <span>Boletim</span>
+        </button>
+        <button class="nav-item" data-page="aulas">
+          <i data-lucide="calendar"></i>
+          <span>Aulas</span>
+        </button>
+        <button class="nav-item" data-page="biblioteca">
+          <i data-lucide="book-open"></i>
+          <span>Biblioteca</span>
+        </button>
+        <button class="nav-item" data-page="cursos">
+          <i data-lucide="graduation-cap"></i>
+          <span>Cursos</span>
+        </button>
+        <hr style="margin: 8px 12px; opacity: 0.2;" />
+        <a href="campus.html" class="nav-item" data-page="campus">
+        <span class="nav-icon">🏛️</span>
+        <span>Campus &amp; Eventos</span>
+        </a>
+       <a href="atendimento.html" class="nav-item" data-page="atendimento">
+       <span class="nav-icon">🎧</span>
+       <span>Atendimento</span>
+       </a>
+        <a href="progresso.html" class="nav-item" data-page="progresso">
+       <span class="nav-icon">📈</span>
+         <span>Progresso &amp; Extensão</span>
+          </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="open-logout-modal" class="btn-logout">
+          <i data-lucide="log-out"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL (PÁGINAS) -->
+    <main class="portal-container">
+
+      <!-- PÁGINA 1: INÍCIO (DASHBOARD) -->
+      <div id="page-inicio" class="page-view">
+        <div class="welcome-banner">
+          <div class="welcome-user">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Vinícius" />
+            <div>
+              <span class="greeting-text">Boa noite, Vinícius</span>
+              <h1>Vinícius de Lima Aguiar</h1>
+              <div class="student-meta">
+                <span><strong>RA</strong> 2023.1.04827</span>
+                <span class="dot">·</span>
+                <span>Engenharia de Software</span>
+                <span class="dot">·</span>
+                <span>5º semestre</span>
+              </div>
+            </div>
+          </div>
+          <button id="banner-id-card" class="btn-gold">
+            <i data-lucide="id-card" style="width:18px;height:18px;"></i>
+            <span>Carteirinha digital</span>
+          </button>
+        </div>
+
+        <div class="section-header">
+          <span class="section-kicker">SEU DIA</span>
+          <h2>Rotina acadêmica e estudos</h2>
+        </div>
+
+        <div class="ava-banner">
+          <div class="ava-info">
+            <div class="ava-icon"><i data-lucide="monitor"></i></div>
+            <div>
+              <h3>Ambiente Virtual de Aprendizagem</h3>
+              <p>Materiais, fóruns e atividades das suas disciplinas, sem precisar digitar a senha de novo.</p>
+            </div>
+          </div>
+          <button class="btn-navy" onclick="alert('Redirecionando para o AVA com login único (SSO)...')">
+            <span>Acessar o AVA</span>
+            <i data-lucide="external-link" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Aulas de hoje</h3>
+                <span class="card-sub">segunda-feira, 16 de nov</span>
+              </div>
+              <button class="link-btn" data-nav="aulas">Ver semana</button>
+            </div>
+            <div id="home-today-classes" class="today-classes-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Próximas entregas e provas</h3>
+                <span class="card-sub">Ordenadas por data de vencimento</span>
+              </div>
+            </div>
+            <div id="home-upcoming-list" class="upcoming-list"></div>
+            <div class="card-footnote">
+              <span class="gold-dot"></span> Destaque: prazos dos próximos 7 dias
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-header">
+            <div>
+              <h3>Notas e frequência</h3>
+              <span class="card-sub">Notas parciais e faltas · limite de 25% por disciplina</span>
+            </div>
+            <button class="link-btn" data-nav="boletim">Ver boletim completo</button>
+          </div>
+          <div id="home-grades-grid" class="grades-summary-grid"></div>
+        </div>
+
+        <div class="section-header" style="margin-top: 2.5rem;">
+          <span class="section-kicker">QUANDO PRECISAR</span>
+          <h2>Serviços administrativos e financeiros</h2>
+        </div>
+
+        <div class="reenroll-banner">
+          <div>
+            <span class="pill-gold"><i data-lucide="clock" style="width:13px;height:13px;"></i> Período de rematrícula aberto</span>
+            <h3>Renove sua matrícula para o 2º semestre letivo</h3>
+            <p>De 16 de nov a 04 de dez · Garanta sua vaga nas disciplinas do próximo semestre.</p>
+          </div>
+          <button class="btn-navy" onclick="alert('Iniciando fluxo de rematrícula!')">Fazer rematrícula</button>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 1.25rem;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Financeiro</h3>
+                <span class="card-sub">Mensalidade de novembro de 2026</span>
+              </div>
+              <span class="badge-amber">Em aberto</span>
+            </div>
+            <div class="finance-amount-box">
+              <span class="label-sm">Valor a pagar</span>
+              <div class="price-row">
+                <strong>R$ 1.220,28</strong>
+                <span class="old-price">R$ 1.284,50</span>
+                <span class="discount-note">· desconto pontualidade R$ 64,22</span>
+              </div>
+              <p class="due-text"><i data-lucide="calendar" style="width:14px;height:14px;"></i> Vence em <strong>20 de novembro de 2026</strong></p>
+            </div>
+            <button class="btn-navy-full" onclick="alert('Baixando boleto PDF...')"><i data-lucide="download" style="width:16px;height:16px;"></i> Baixar boleto (PDF)</button>
+            <div class="finance-actions">
+              <button class="btn-outline" onclick="alert('Código copiado!')"><i data-lucide="copy" style="width:15px;height:15px;"></i> Copiar código</button>
+              <button class="btn-outline" onclick="alert('QR Code Pix exibido.')"><i data-lucide="qr-code" style="width:15px;height:15px;"></i> QR Code Pix</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Secretaria digital</h3>
+                <span class="card-sub">Solicite documentos sem sair de casa</span>
+              </div>
+            </div>
+            <div class="secretary-list">
+              <button class="secretary-item" onclick="alert('Atestado emitido!')">
+                <div class="sec-icon"><i data-lucide="file-check"></i></div>
+                <div class="sec-text"><strong>Atestado de matrícula</strong><span>Comprovante de vínculo</span></div>
+                <i data-lucide="arrow-right" class="sec-arrow"></i>
+              </button>
+              <button class="secretary-item" onclick="alert('Histórico emitido!')">
+                <div class="sec-icon"><i data-lucide="scroll-text"></i></div>
+                <div class="sec-text"><strong>Histórico escolar</strong><span>Notas e disciplinas</span></div>
+                <i data-lucide="arrow-right" class="sec-arrow"></i>
+              </button>
+              <button class="secretary-item" onclick="alert('Abrindo protocolos...')">
+                <div class="sec-icon"><i data-lucide="folder-open"></i></div>
+                <div class="sec-text"><strong>Protocolos</strong><span>Abrir e acompanhar pedidos</span></div>
+                <i data-lucide="arrow-right" class="sec-arrow"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 2.5rem;">
+          <span class="section-kicker">FIQUE POR DENTRO</span>
+          <h2>Comunicação institucional</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div><h3>Mural de avisos</h3><span class="card-sub">Comunicados institucionais</span></div>
+            </div>
+            <div id="notice-board-list" class="notice-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div><h3>Calendário acadêmico</h3><span class="card-sub">Feriados e prazos</span></div>
+            </div>
+            <div id="academic-calendar-widget"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 2: BOLETIM -->
+      <div id="page-boletim" class="page-view hidden">
+        <div class="section-header">
+          <span class="section-kicker">ENGENHARIA DE SOFTWARE · 5º SEMESTRE</span>
+          <h2>Boletim</h2>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-card"><span>Média geral parcial</span><strong>7,8</strong><small>mínimo 6,0</small></div>
+          <div class="kpi-card"><span>Frequência geral</span><strong>90,2%</strong><small>mínimo 75%</small></div>
+          <div class="kpi-card"><span>Disciplinas no caminho</span><strong>5 de 6</strong><small>5º semestre</small></div>
+        </div>
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="grades-table">
+              <thead>
+                <tr><th>DISCIPLINA</th><th>P1</th><th>TRABALHO</th><th>P2</th><th>MÉDIA PARCIAL</th><th>FALTAS</th><th>SITUAÇÃO</th></tr>
+              </thead>
+              <tbody id="boletim-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 3: AULAS -->
+      <div id="page-aulas" class="page-view hidden">
+        <div class="section-header"><span class="section-kicker">HORÁRIO SEMANAL</span><h2>Aulas</h2></div>
+        <div class="day-tabs" id="day-tabs">
+          <button class="day-tab active" data-day="Segunda-feira">Segunda-feira</button>
+          <button class="day-tab" data-day="Terça-feira">Terça-feira</button>
+          <button class="day-tab" data-day="Quarta-feira">Quarta-feira</button>
+          <button class="day-tab" data-day="Quinta-feira">Quinta-feira</button>
+          <button class="day-tab" data-day="Sexta-feira">Sexta-feira</button>
+        </div>
+        <p id="day-summary-text" class="day-summary-text"></p>
+        <div id="day-classes-container" class="day-classes-container"></div>
+      </div>
+
+      <!-- PÁGINA 4: BIBLIOTECA -->
+      <div id="page-biblioteca" class="page-view hidden">
+        <div class="section-header"><span class="section-kicker">BIBLIOTECA VIRTUAL</span><h2>Biblioteca</h2></div>
+        <div class="card">
+          <div class="card-header"><h3>Meus empréstimos</h3></div>
+          <div id="my-loans-list" class="loans-list"></div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-header"><h3>Buscar no acervo</h3></div>
+          <div class="search-box" style="margin-bottom: 1.25rem;">
+            <i data-lucide="search"></i>
+            <input type="text" id="library-search-input" placeholder="Título, autor ou área" />
+          </div>
+          <div id="library-catalog-grid" class="catalog-grid"></div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 5: CURSOS -->
+      <div id="page-cursos" class="page-view hidden">
+        <div class="section-header"><span class="section-kicker">SUA FORMAÇÃO</span><h2>Cursos</h2></div>
+        <div class="current-course-card">
+          <span class="badge-gold-solid">Curso atual · Diurno</span>
+          <h3>Engenharia de Software</h3>
+          <p>Bacharelado · Campus Central · 8 semestres</p>
+          <div class="course-progress-meta">
+            <span>Semestre <strong>5º de 8</strong></span>
+            <span>Carga horária cumprida <strong>2430h de 3600h</strong></span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="course-progress-fill" style="width: 67.5%;"></div>
+          </div>
+        </div>
+        <h3 class="sub-block-title">Matriz curricular</h3>
+        <div id="curriculum-grid" class="curriculum-grid"></div>
+        <div class="section-header" style="margin-top: 2.5rem;"><h3>Outros cursos da Universidade Real</h3></div>
+        <div id="other-courses-grid" class="other-courses-grid"></div>
+      </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="portal-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-links" style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="campus.html">Campus &amp; Eventos</a>
+      <a href="atendimento.html">Atendimento</a>
+      <a href="progresso.html">Progresso &amp; Extensão</a>
+    </div>
+          <img src="assets/brasao.png" alt="Brasão" width="44" />
+          <div><strong>Universidade Real</strong><span>Conhecimento · Ética · Transformação</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Universidade Real. Todos os direitos reservados.</div>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: CARTEIRINHA -->
+  <div id="id-card-modal" class="modal-backdrop hidden">
+    <div class="modal-box id-card-box">
+      <div class="modal-top-bar">
+        <span>CARTEIRINHA ESTUDANTIL DIGITAL</span>
+        <button id="close-id-modal" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="student-id-card">
+        <div class="id-card-header">
+          <img src="assets/brasao.png" alt="Brasão" width="30" />
+          <div><strong>Universidade Real</strong><span>DISCENTE</span></div>
+        </div>
+        <div class="id-card-body">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Vinícius" class="id-photo" />
+          <div class="id-details">
+            <h4>Vinícius de Lima Aguiar</h4>
+            <p><strong>RA</strong> 2023.1.04827</p>
+            <p>Engenharia de Software</p>
+            <p>5º Semestre · Diurno</p>
+          </div>
+        </div>
+      </div>
+      <div class="qr-section">
+        <p class="qr-hint"><i data-lucide="qr-code" style="width:15px;height:15px;"></i> Aproxime do leitor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LOGOUT -->
+<div id="logout-modal" class="modal-backdrop hidden">
+  <div class="modal-box logout-box">
+    <div class="logout-icon-circle">
+      <i data-lucide="log-out"></i>
+    </div>
+    <h3>Tem certeza que deseja sair?</h3>
+    <p>Você encerrará a sessão atual do portal.</p>
+    <div class="logout-actions">
+      <button id="cancel-logout" class="btn-outline">Cancelar</button>
+      <button id="confirma-logout" class="btn-danger">Sair</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progresso e Extensão — Universidade Real</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+  <link rel="stylesheet" href="css/n2-pages.css" />
+</head>
+<body>
+
+  <!-- MENU LATERAL (DRAWER) -->
+  <div id="n2-backdrop" class="n2-backdrop"></div>
+    <aside id="n2-drawer" class="n2-drawer" aria-label="Menu principal">
+  <div>
+    <div class="n2-drawer-header">
+      <button type="button" id="n2-drawer-close" class="btn btn-sm btn-link text-secondary p-1" aria-label="Fechar menu">✕</button>
+      <img src="assets/brasao.png" alt="Brasão Universidade Real" width="52" height="52" class="mb-2" onerror="this.style.display='none'" />
+      <div class="fw-bold" style="font-size: 0.98rem;">Vinícius de Lima</div>
+      <div class="text-muted" style="font-size: 0.78rem;">RA 2023.1.04827</div>
+    </div>
+
+     <nav class="n2-drawer-nav">
+      <a href="index.html?view=inicio" class="n2-drawer-link">🏠 Início</a>
+      <a href="index.html?view=boletim" class="n2-drawer-link">📄 Boletim</a>
+      <a href="index.html?view=aulas" class="n2-drawer-link">📅 Aulas</a>
+      <a href="index.html?view=biblioteca" class="n2-drawer-link">📖 Biblioteca</a>
+      <a href="index.html?view=cursos" class="n2-drawer-link">🎓 Cursos</a>
+
+      <hr class="my-2 opacity-25" />
+
+      <a href="campus.html" class="n2-drawer-link">🏛️ Campus &amp; Eventos</a>
+      <a href="atendimento.html" class="n2-drawer-link">🎧 Atendimento</a>
+      <a href="progresso.html" class="n2-drawer-link">📈 Progresso &amp; Extensão</a>
+    </nav>
+  </div>
+
+  <div class="n2-drawer-footer">
+    <a href="index.html?logout=1" class="n2-drawer-logout">↪ Sair</a>
+  </div>
+  </aside>
+
+  <!-- NAVBAR COM BUTTON GROUP -->
+  <nav class="navbar navbar-expand-lg sticky-top n2-topbar px-3 py-2">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center gap-2">
+        <button id="n2-menu-toggle" class="n2-burger-btn" type="button" aria-label="Abrir menu" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Abrir menu de navegação">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none py-0" href="index.html">
+  <img src="assets/brasao.png" alt="Brasão Universidade Real" width="32" height="32" class="d-inline-block align-text-top" onerror="this.style.display='none'" />
+  <span class="d-flex flex-column lh-1">
+    <span class="fw-bold" style="font-size: 0.98rem;">Universidade Real</span>
+    <small class="text-muted text-uppercase fw-semibold" style="font-size: 0.62rem; letter-spacing: 0.08em; margin-top: 2px;">Portal do Aluno</small>
+  </span>
+</a>
+      </div>
+
+      <div class="btn-group my-2 my-lg-0" role="group" aria-label="Navegação entre módulos">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">Portal</a>
+        <a href="campus.html" class="btn btn-outline-secondary btn-sm">Campus e Eventos</a>
+        <a href="atendimento.html" class="btn btn-outline-secondary btn-sm">Atendimento</a>
+        <a href="progresso.html" class="btn btn-warning btn-sm fw-semibold active" aria-current="page">Progresso</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Período Letivo
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#indicadores-progresso">2026.2 (Atual)</a></li>
+            <li><a class="dropdown-item" href="#indicadores-progresso">2026.1 (Concluído)</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="campus.html">Buscar Projetos de Extensão</a></li>
+          </ul>
+        </div>
+
+        <button id="n2-theme-toggle" class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Alternar tema Claro / Escuro">
+          🌓
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+      <div>
+        <span class="text-uppercase fw-semibold" style="color: var(--n2-accent); font-size: 0.78rem; letter-spacing: 0.08em;">
+          DESEMPENHO & ATIVIDADES COMPLEMENTARES
+        </span>
+        <h1 class="h2 fw-bold mb-1">Progresso e Extensão</h1>
+        <p class="text-muted mb-0">Acompanhe a integralização curricular, horas de extensão e envie novos certificados.</p>
+      </div>
+      <button type="button" class="btn btn-warning fw-semibold" data-bs-toggle="modal" data-bs-target="#modalEnviarCertificado">
+        + Enviar Certificado
+      </button>
+    </div>
+
+    <!-- CARROSSEL DE PROJETOS DE EXTENSÃO -->
+    <div id="carouselProgresso" class="carousel slide mb-5 shadow" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselProgresso" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselProgresso" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselProgresso" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner rounded-4">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Fábrica de Software" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-warning text-dark mb-1">Extensão Tecnológica</span>
+            <h5 class="fw-bold mb-1">Fábrica de Software Acadêmica</h5>
+            <p class="mb-0 small">Desenvolvimento de soluções reais para instituições públicas e ONGs parceiras.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Inclusão Digital" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-primary mb-1">Impacto Social</span>
+            <h5 class="fw-bold mb-1">Projeto Inclusão Digital na Comunidade</h5>
+            <p class="mb-0 small">Oficinas de informática básica e segurança digital para jovens e idosos.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Iniciação Científica" />
+          <div class="carousel-caption d-none d-md-block text-start">
+            <span class="badge bg-success mb-1">Pesquisa</span>
+            <h5 class="fw-bold mb-1">Programa de Iniciação Científica (PIBIC)</h5>
+            <p class="mb-0 small">Bolsas de pesquisa aplicada em Engenharia de Software, Dados e Sistemas Distribuídos.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselProgresso" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselProgresso" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
+
+    <!-- GRID DE INDICADORES DE PROGRESSO (3 CARDS) -->
+    <div id="indicadores-progresso" class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Integralização Curricular & Horas</h2>
+      <span class="text-muted small">Coeficiente de Rendimento: <strong style="color: var(--n2-accent);">8,94</strong></span>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">Obrigatórias</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Disciplinas da grade principal">📘 2.430h / 3.600h</span>
+            </div>
+            <h5 class="card-title fw-bold">Carga Horária do Curso</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Progresso acumulado nas disciplinas obrigatórias e optativas de Engenharia de Software.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Integralizado</span>
+                <span class="fw-semibold">67,5%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Carga Horária" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-warning text-dark" style="width: 67.5%;">67,5% concluído</div>
+              </div>
+            </div>
+
+            <a href="index.html#cursos" class="btn btn-outline-warning btn-sm mt-3 w-100">
+              Ver matriz curricular
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">Extensão</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Mínimo exigido para colação de grau: 120h">🤝 96h / 120h</span>
+            </div>
+            <h5 class="card-title fw-bold">Atividades de Extensão</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Participação em projetos comunitários, eventos acadêmicos e oficinas tecnológicas certificadas.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Meta atingida</span>
+                <span class="fw-semibold">80%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Horas de Extensão" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-primary" style="width: 80%;">80% (96h de 120h)</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalEnviarCertificado">
+              Submeter certificado
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">Complementares</span>
+              <span class="text-muted small" data-bs-toggle="tooltip" title="Cursos extracurriculares, palestras e monitorias">🏅 54h / 60h</span>
+            </div>
+            <h5 class="card-title fw-bold">Atividades Complementares</h5>
+            <p class="card-text text-muted small flex-grow-1">
+              Workshops, maratonas de programação, cursos livres e certificações técnicas homologadas.
+            </p>
+
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Meta atingida</span>
+                <span class="fw-semibold">90%</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Atividades Complementares" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-success" style="width: 90%;">90% (54h de 60h)</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#modalEnviarCertificado">
+              Cadastrar atividade
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE ENVIO DE CERTIFICADO -->
+  <div class="modal fade" id="modalEnviarCertificado" tabindex="-1" aria-labelledby="modalCertificadoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold" id="modalCertificadoLabel">Submeter Certificado para Validação</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-enviar-certificado">
+            <div class="mb-3">
+              <label for="tituloAtividade" class="form-label small fw-semibold">Título da Atividade / Evento</label>
+              <input type="text" class="form-control" id="tituloAtividade" placeholder="Ex.: Semana Acadêmica de Tecnologia" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="categoriaCertificado" class="form-label small fw-semibold">Modalidade</label>
+                <select class="form-select" id="categoriaCertificado">
+                  <option value="Extensão">Extensão</option>
+                  <option value="Complementar">Complementar</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="cargaHorariaCert" class="form-label small fw-semibold">Carga Horária (h)</label>
+                <input type="number" class="form-control" id="cargaHorariaCert" min="1" max="200" value="10" required />
+              </div>
+            </div>
+            <div id="feedback-certificado" class="alert alert-success py-2 small d-none" role="alert">
+              Certificado enviado para análise da coordenação!
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" form="form-enviar-certificado" class="btn btn-warning btn-sm fw-semibold">Enviar para Validação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/n2-shell.js"></script>
+</body>
+</html>
