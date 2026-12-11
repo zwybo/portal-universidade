@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  /* Tema Claro (Padrão) */
+  --bg-page: #faf9f6;
+  --bg-card: #ffffff;
+  --bg-muted: #f3f2ee;
+  --border-color: #e6e4dd;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --navy-800: #11223d;
+  --navy-900: #0c182c;
+  --gold-500: #c59b27;
+  --gold-400: #d9b24c;
+  --gold-100: #fdf8eb;
+}
+
+body.dark-mode {
+  /* Tema Escuro de Elite */
+  --bg-page: #080d18;
+  --bg-card: #0d1527;
+  --bg-muted: #152238;
+  --border-color: #1f3055;
+  --text-primary: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --navy-800: #152238;
+  --navy-900: #060a12;
+  --gold-500: #d4af37;
+  --gold-400: #e6c55d;
+  --gold-100: rgba(212, 175, 55, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}

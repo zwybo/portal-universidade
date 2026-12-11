@@ -1,0 +1,1701 @@
+/* =========================================================
+   HEADER SUPERIOR
+========================================================= */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: #ffffff;
+  border-bottom: 2px solid var(--gold-500);
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-800);
+  transition: background 0.2s;
+}
+
+.icon-btn:hover {
+  background-color: var(--bg-muted);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.header-brand img {
+  width: 36px;
+  height: auto;
+}
+
+.header-brand strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--navy-800);
+  line-height: 1.1;
+}
+
+.header-brand span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* Busca Global */
+.header-search {
+  position: relative;
+  flex: 1;
+  max-width: 480px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+}
+
+.search-box svg {
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 0.65rem;
+  z-index: 60;
+}
+
+.search-cat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+}
+
+.search-result-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.search-result-item:hover {
+  background-color: var(--bg-muted);
+}
+
+.search-empty {
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Botão Carteirinha e Notificações */
+.btn-carteirinha {
+  background-color: var(--navy-800);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.notif-wrapper {
+  position: relative;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 340px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  overflow: hidden;
+}
+
+.notif-header {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.text-link-sm {
+  font-size: 0.78rem;
+  color: var(--navy-800);
+  font-weight: 600;
+}
+
+.notif-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.notif-item {
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background-color: var(--bg-page);
+}
+
+.notif-item.unread {
+  background-color: #f8fafc;
+}
+
+.notif-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gold-500);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-500);
+}
+
+/* =========================================================
+   DRAWER LATERAL (SIDEBAR)
+========================================================= */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 24, 44, 0.45);
+  z-index: 70;
+}
+
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 265px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid var(--border-color);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: left 0.25s ease;
+}
+
+.sidebar-drawer.open {
+  left: 0;
+}
+
+.sidebar-top {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.close-drawer-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.sidebar-crest {
+  width: 82px;
+  margin-bottom: 0.6rem;
+}
+
+.sidebar-user-name {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--navy-800);
+}
+
+.sidebar-user-ra {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sidebar-nav {
+  padding: 1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-muted);
+  color: var(--navy-800);
+}
+
+.nav-item.active {
+  background-color: var(--navy-800);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 9px;
+}
+
+.btn-logout:hover {
+  background-color: #fef2f2;
+}
+
+/* =========================================================
+   CONTAINER PRINCIPAL E COMPONENTES GERAIS
+========================================================= */
+.portal-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.welcome-user {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.welcome-user img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-500);
+}
+
+.greeting-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.welcome-user h1 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.student-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-gold {
+  background-color: var(--gold-500);
+  color: var(--navy-900);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.section-header {
+  margin-bottom: 1.15rem;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-500);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--navy-800);
+}
+
+/* AVA Banner */
+.ava-banner {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ava-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ava-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--gold-100);
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ava-info h3 {
+  font-size: 1rem;
+  color: var(--navy-800);
+}
+
+.ava-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.btn-navy {
+  background-color: var(--navy-800);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+/* Grid 2 Colunas e Cards */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.card-header h3 {
+  font-size: 1.05rem;
+  color: var(--navy-800);
+}
+
+.card-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+/* Aulas de Hoje & Próximas Entregas */
+.today-classes-list, .upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.class-row, .upcoming-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: var(--bg-page);
+}
+
+.time-col, .date-box {
+  min-width: 58px;
+  text-align: center;
+}
+
+.date-box {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 0.35rem;
+}
+
+.date-box strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--navy-800);
+  line-height: 1.1;
+}
+
+.date-box span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.badge-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+}
+
+.badge-green { background: var(--green-bg); color: var(--green-text); }
+.badge-amber { background: var(--amber-bg); color: var(--amber-text); padding: 0.25rem 0.65rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+.badge-red { background: var(--red-bg); color: var(--red-text); }
+.badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+
+/* Notas e Frequência (Home Grid) */
+.grades-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.grade-mini-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.1rem;
+  background: var(--bg-page);
+}
+
+.grade-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.grade-pill {
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 7px;
+}
+
+.progress-mini {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 0.45rem 0;
+}
+
+.progress-mini > div {
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* Rematrícula e Financeiro */
+.reenroll-banner {
+  background: var(--gold-100);
+  border: 1px solid #ead8a3;
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pill-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #f5e6b8;
+  color: #855d08;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 99px;
+  margin-bottom: 0.4rem;
+}
+
+.finance-amount-box {
+  background: var(--bg-page);
+  border-radius: 11px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.price-row strong {
+  font-size: 1.65rem;
+  color: var(--navy-800);
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.discount-note {
+  color: var(--green-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-navy-full {
+  width: 100%;
+  background: var(--navy-800);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.finance-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.btn-outline {
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--navy-800);
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 0.6rem;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-outline:hover {
+  background: var(--bg-muted);
+}
+
+.finance-footer-note {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Secretaria Digital */
+.secretary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.secretary-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.secretary-item:hover {
+  background: var(--bg-page);
+}
+
+.sec-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--bg-muted);
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec-text {
+  flex: 1;
+}
+
+.sec-text strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--navy-800);
+}
+
+.sec-text span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Mural e Calendário */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.notice-item {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notice-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.cal-day-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cal-cell {
+  padding: 0.45rem 0;
+  font-size: 0.84rem;
+  border-radius: 8px;
+  position: relative;
+}
+
+.cal-cell.today {
+  background: var(--navy-800);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin: 2px auto 0;
+}
+
+/* =========================================================
+   BOLETIM, AULAS, BIBLIOTECA E CURSOS
+========================================================= */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+}
+
+.kpi-card span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.kpi-card strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--navy-800);
+  margin: 0.25rem 0;
+}
+
+.kpi-card small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grades-table th {
+  text-align: left;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.grades-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.table-footnote {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.85rem;
+}
+
+/* Abas de Dias da Semana (Aulas) */
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.35rem;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.day-tab {
+  padding: 0.7rem;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.day-tab.active {
+  background: var(--navy-800);
+  color: #ffffff;
+}
+
+.day-summary-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.day-classes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.schedule-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.schedule-time {
+  min-width: 65px;
+  text-align: center;
+  border-right: 1px solid var(--border-color);
+  padding-right: 1.25rem;
+}
+
+.schedule-time strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--navy-800);
+}
+
+.schedule-time span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Biblioteca */
+.loans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.loan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.book-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Cursos */
+.current-course-card {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.badge-gold-solid {
+  display: inline-block;
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  margin-bottom: 0.65rem;
+}
+
+.course-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.course-progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.course-progress-fill {
+  height: 100%;
+  background: var(--gold-500);
+}
+
+.sub-block-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--navy-800);
+  margin-bottom: 1rem;
+}
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.semester-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.semester-card ul {
+  list-style: none;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.other-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.other-course-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* =========================================================
+   MODAIS E RODAPÉ
+========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 24, 44, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.student-id-card {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.id-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.id-card-header img {
+  width: 32px;
+}
+
+.id-card-header strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+.id-card-header span {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-400);
+}
+
+.id-card-body {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.id-photo {
+  width: 72px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--gold-500);
+}
+
+.id-details h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+}
+
+.id-details p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.qr-section {
+  text-align: center;
+}
+
+.qr-box {
+  display: inline-block;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 0.65rem;
+}
+
+.qr-hint {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.qr-timer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Modal Logout */
+.logout-box {
+  text-align: center;
+  max-width: 380px;
+}
+
+.logout-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.logout-box p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.5rem 0 1.1rem;
+}
+
+.logout-box input {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.logout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 0.65rem;
+}
+
+.btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Rodapé */
+.portal-footer {
+  background: var(--navy-900);
+  color: #ffffff;
+  padding: 2.5rem 2rem 1.5rem;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-brand img {
+  width: 48px;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.footer-brand span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-links-title {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-400);
+  margin-bottom: 0.75rem;
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem 2rem;
+}
+
+.footer-links-grid a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-links-grid a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.55);
+  padding-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .two-col-grid, .grades-summary-grid, .kpi-row, .catalog-grid, .curriculum-grid, .other-courses-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome-banner, .ava-banner, .reenroll-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* =========================================================
+   SUPORTE AUTOMÁTICO AO DARK MODE PARA TODOS OS ELEMENTOS
+========================================================= */
+body.dark-mode .card,
+body.dark-mode .modal-box,
+body.dark-mode .sidebar-drawer,
+body.dark-mode .top-header,
+body.dark-mode .search-dropdown,
+body.dark-mode .notif-popover,
+body.dark-mode .kpi-card,
+body.dark-mode .book-card,
+body.dark-mode .semester-card,
+body.dark-mode .other-course-card,
+body.dark-mode .grade-mini-card,
+body.dark-mode .class-row,
+body.dark-mode .upcoming-row,
+body.dark-mode .loan-item,
+body.dark-mode .secretary-item,
+body.dark-mode .date-box,
+body.dark-mode .search-box,
+body.dark-mode .finance-amount-box {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .top-header {
+  background-color: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .input-wrapper input,
+body.dark-mode .logout-box input {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+body.dark-mode .search-box input::placeholder,
+body.dark-mode .input-wrapper input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
+body.dark-mode strong, body.dark-mode .header-brand strong, body.dark-mode .sidebar-user-name {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode p, body.dark-mode span, body.dark-mode small, body.dark-mode .card-sub, body.dark-mode .text-muted {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .grades-table th {
+  color: var(--text-muted) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+body.dark-mode .grades-table td {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+body.dark-mode .day-tabs {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .day-tab {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .day-tab.active {
+  background-color: var(--gold-500) !important;
+  color: #060a12 !important;
+}
+
+body.dark-mode .portal-footer {
+  background-color: var(--navy-900) !important;
+  border-top: 1px solid var(--border-color);
+}
+/* =========================================================
+   AJUSTE ESPECÍFICO: ÍCONE DO SOL E MENU SANDUÍCHE NO DARK MODE
+========================================================= */
+body.dark-mode #menu-toggle i,
+body.dark-mode #theme-toggle i {
+  color: #ffffff !important;
+}
+
+body.dark-mode #menu-toggle,
+body.dark-mode #theme-toggle {
+  color: #ffffff !important;
+}
+/* Banner de Boas-Vindas fixo com excelente contraste em ambos os modos */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-750, #1b3258));
+  color: #ffffff !important;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.welcome-banner h1, 
+.welcome-banner .greeting-text, 
+.welcome-banner .student-meta,
+.welcome-banner .student-meta strong {
+  color: #ffffff !important;
+}
+
+.welcome-banner .student-meta {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+/* =========================================================
+   CORREÇÃO DE CONTRASTE: BANNER E BLOCOS DE AULAS NO DARK MODE
+========================================================= */
+
+/* 1. Corrige o banner de boas-vindas no modo escuro para o texto não sumir */
+body.dark-mode .welcome-banner {
+  background: linear-gradient(135deg, #0c182c, #152238) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .welcome-banner h1,
+body.dark-mode .welcome-banner .greeting-text,
+body.dark-mode .welcome-banner .student-meta {
+  color: #ffffff !important;
+}
+
+/* 2. Corrige o banner do AVA (Ambiente Virtual) no modo escuro */
+body.dark-mode .ava-banner {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .ava-info h3,
+body.dark-mode .ava-info p {
+  color: var(--text-primary) !important;
+}
+
+/* 3. Corrige os cards/linhas de aulas e itens internos no modo escuro */
+body.dark-mode .class-row,
+body.dark-mode .day-classes-container > div {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .class-row strong,
+body.dark-mode .class-row span,
+body.dark-mode .day-classes-container p {
+  color: var(--text-primary) !important;
+}
+/* =========================================================
+   CORREÇÃO FINAL: BOTÃO DO SINO E ITENS DE NOTIFICAÇÃO NO DARK MODE
+========================================================= */
+
+/* 1. Deixa o ícone do sino e o botão branco no Dark Mode */
+body.dark-mode .notif-wrapper button,
+body.dark-mode .notif-wrapper i {
+  color: #ffffff !important;
+}
+
+/* 2. Corrige o fundo dos itens não lidos (.unread) no Dark Mode para não ficarem brancos */
+body.dark-mode .notif-item.unread {
+  background-color: rgba(212, 175, 55, 0.08) !important;
+}
+
+/* 3. Garante que o hover e os textos do popover fiquem impecáveis */
+body.dark-mode .notif-item:hover {
+  background-color: var(--bg-muted) !important;
+}
+
+body.dark-mode .text-link-sm {
+  color: var(--gold-500) !important;
+}
+/* Cartões da Matriz Curricular (Modo Light por padrão) */
+.semester-card {
+  background-color: #ffffff; /* Fundo branco no modo light */
+  color: #1e293b;            /* Texto escuro legível */
+  border: 1px solid #e2e8f0; /* Borda suave */
+}
+
+/* Textos secundários e títulos dentro do card no modo light */
+.semester-card h3,
+.semester-card strong {
+  color: #0f172a;
+}
+
+.semester-card span,
+.semester-card li {
+  color: #475569;
+}
+
+/* Quando o body tiver a classe dark-mode, inverte para escuro */
+body.dark-mode .semester-card {
+  background-color: var(--bg-card, #1e293b);
+  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-color, #334155);
+}
+
+body.dark-mode .semester-card h3,
+body.dark-mode .semester-card strong {
+  color: var(--text-primary, #f8fafc);
+}
+
+body.dark-mode .semester-card span,
+body.dark-mode .semester-card li {
+  color: var(--text-secondary, #94a3b8);
+}
+.modal-content, 
+.alert-popup, 
+.notification-popup,
+.toast-message {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Textos e títulos dentro do pop-up no Modo Light */
+.modal-content h3, 
+.modal-content p,
+.alert-popup h3,
+.alert-popup p,
+.notification-popup p {
+  color: #1e293b !important;
+}
+
+/* Quando o body estiver no Modo Escuro (Dark Mode), inverte corretamente */
+body.dark-mode .modal-content, 
+body.dark-mode .alert-popup, 
+body.dark-mode .notification-popup,
+body.dark-mode .toast-message {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .modal-content h3, 
+body.dark-mode .modal-content p,
+body.dark-mode .alert-popup h3,
+body.dark-mode .alert-popup p,
+body.dark-mode .notification-popup p {
+  color: #f8fafc !important;
+}
+@keyframes fadeInPortal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplica a animação quando o portal deixa de estar oculto */
+#portal-app:not(.hidden),
+.app-container:not(.hidden) {
+  animation: fadeInPortal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.semester-card p,
+.semester-card .semester-desc,
+.semester-card .course-info,
+.semester-card li,
+.semester-card span,
+.curriculum-card p,
+.curriculum-card span {
+  color: #334155 !important; /* Cinza escuro forte e altamente legível no fundo branco */
+}
+
+/* Títulos das disciplinas dentro dos semestres no Modo Light */
+.semester-card h4,
+.semester-card .course-title {
+  color: #0f172a !important; /* Quase preto para máxima destaque */
+  font-weight: 600;
+}
+
+/* Mantém as cores legíveis quando estiver no Modo Escuro (Dark Mode) */
+body.dark-mode .semester-card p,
+body.dark-mode .semester-card .semester-desc,
+body.dark-mode .semester-card .course-info,
+body.dark-mode .semester-card li,
+body.dark-mode .semester-card span,
+body.dark-mode .curriculum-card p,
+body.dark-mode .curriculum-card span {
+  color: #94a3b8 !important; /* Cinza claro suave para o fundo escuro */
+}
+
+body.dark-mode .semester-card h4,
+body.dark-mode .semester-card .course-title {
+  color: #f8fafc !important; /* Texto branco para os títulos no escuro */
+}
+.current-course-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.current-course-card h3 {
+  color: #0f172a !important; /* Título "Engenharia de Software" escuro */
+}
+
+.current-course-card p {
+  color: #475569 !important; /* Subtítulo cinza escuro */
+}
+
+.current-course-card .course-progress-meta span,
+.current-course-card .course-progress-meta strong {
+  color: #334155 !important; /* Semestres e carga horária legíveis */
+}
+
+/* Modo Dark: Restaura o visual escuro original do card */
+body.dark-mode .current-course-card {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .current-course-card h3 {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .current-course-card p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .current-course-card .course-progress-meta span,
+body.dark-mode .current-course-card .course-progress-meta strong {
+  color: #cbd5e1 !important;
+}
+/* Mantém o botão Sair dentro do menu lateral no index.html */
+.drawer,
+.sidebar,
+.nav-drawer,
+aside[class*="drawer"],
+aside[class*="sidebar"] {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.drawer a[href*="sair"],
+.drawer button[class*="sair"],
+.drawer a[class*="logout"],
+.drawer button[class*="logout"],
+.sidebar a[href*="sair"],
+.sidebar button[class*="sair"],
+.sidebar a[class*="logout"],
+.sidebar button[class*="logout"] {
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+}

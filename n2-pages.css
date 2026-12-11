@@ -1,0 +1,270 @@
+/* =========================================================
+   IDENTIDADE VISUAL ALINHADA AO PORTAL (CLARO PADRÃO + DARK)
+   ========================================================= */
+:root {
+  --n2-bg: #f4f6fa;
+  --n2-surface: #ffffff;
+  --n2-surface-2: #f8fafc;
+  --n2-navy: #0b2240;
+  --n2-border: #e2e8f0;
+  --n2-text: #0f172a;
+  --n2-muted: #475569;
+  --n2-gold: #eab308;
+  --n2-gold-hover: #ca8a04;
+}
+
+body.dark-mode,
+html.dark-mode {
+  --n2-bg: #0b0f19;
+  --n2-surface: #111827;
+  --n2-surface-2: #182234;
+  --n2-navy: #0f294a;
+  --n2-border: rgba(255, 255, 255, 0.12);
+  --n2-text: #f8fafc;
+  --n2-muted: #94a3b8;
+}
+
+html,
+body {
+  background-color: var(--n2-bg) !important;
+  color: var(--n2-text) !important;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Barra superior com linha dourada inferior como no portal */
+.n2-topbar,
+.navbar {
+  background-color: var(--n2-surface) !important;
+  border-bottom: 2px solid var(--n2-gold) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-brand,
+.nav-link {
+  color: var(--n2-text) !important;
+}
+
+/* Corrige botões outline no tema claro para nunca ficarem invisíveis */
+.btn-outline-light {
+  color: var(--n2-text) !important;
+  border-color: var(--n2-border) !important;
+  background-color: var(--n2-surface-2) !important;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus,
+.show > .btn-outline-light.dropdown-toggle {
+  color: var(--n2-text) !important;
+  border-color: var(--n2-gold) !important;
+  background-color: #fef9c3 !important;
+}
+
+body.dark-mode .btn-outline-light {
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+body.dark-mode .btn-outline-light:hover,
+body.dark-mode .show > .btn-outline-light.dropdown-toggle {
+  background-color: rgba(234, 179, 8, 0.16) !important;
+  border-color: var(--n2-gold) !important;
+}
+
+.btn-outline-secondary {
+  color: var(--n2-muted) !important;
+  border-color: var(--n2-border) !important;
+}
+
+.btn-outline-secondary:hover {
+  color: var(--n2-text) !important;
+  background-color: var(--n2-surface-2) !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Banner de cabeçalho no estilo azul-marinho do portal */
+.n2-hero-banner {
+  background: linear-gradient(135deg, var(--n2-navy) 0%, #13315c 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 24px rgba(11, 34, 64, 0.12);
+}
+
+.n2-hero-banner .text-muted {
+  color: #cbd5e1 !important;
+}
+
+/* Cards, Modais e Dropdowns no padrão limpo do portal */
+.card,
+.modal-content,
+.dropdown-menu {
+  background-color: var(--n2-surface) !important;
+  color: var(--n2-text) !important;
+  border: 1px solid var(--n2-border) !important;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.card .text-muted,
+p.text-muted,
+span.text-muted,
+small.text-muted {
+  color: var(--n2-muted) !important;
+}
+
+.dropdown-item {
+  color: var(--n2-text) !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--n2-surface-2) !important;
+}
+
+/* Carrossel equilibrado para não empurrar os cards para longe */
+.carousel-item img {
+  height: 300px;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  background: rgba(11, 34, 64, 0.84);
+  border-left: 3px solid var(--n2-gold);
+  border-radius: 10px;
+  padding: 0.75rem 1.1rem;
+}
+
+/* Progress bar com label visível */
+.progress {
+  height: 22px;
+  background-color: var(--n2-surface-2) !important;
+  border-radius: 999px;
+}
+
+.progress-bar {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   MENU SANDUÍCHE (DRAWER LATERAL ALINHADO AO PORTAL)
+   ========================================================= */
+.n2-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  z-index: 1080;
+  display: none;
+}
+
+.n2-backdrop.is-open {
+  display: block;
+}
+
+.n2-drawer,
+aside#n2-drawer.n2-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 280px !important;
+  max-width: 86vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  background-color: var(--n2-surface) !important;
+  color: var(--n2-text) !important;
+  border-right: 1px solid var(--n2-border);
+  z-index: 1090 !important;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 1rem 0.85rem !important;
+  box-sizing: border-box !important;
+}
+
+.n2-drawer.is-open,
+aside#n2-drawer.n2-drawer.is-open {
+  transform: translateX(0) !important;
+}
+
+.n2-drawer-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 0.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--n2-border);
+  flex-shrink: 0;
+}
+
+.n2-drawer-header #n2-drawer-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.n2-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.n2-drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--n2-text) !important;
+  text-decoration: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.n2-drawer-link:hover {
+  background-color: var(--n2-surface-2);
+}
+
+.n2-drawer-link.active {
+  background-color: #0b2240 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.n2-drawer-footer,
+aside#n2-drawer .n2-drawer-footer {
+  margin-top: auto !important;
+  padding-top: 0.7rem !important;
+  padding-bottom: 0.25rem !important;
+  border-top: 1px solid var(--n2-border) !important;
+  background-color: var(--n2-surface) !important;
+  flex-shrink: 0 !important;
+}
+
+.n2-drawer-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  color: #dc2626 !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.n2-drawer-logout:hover {
+  background-color: rgba(220, 38, 38, 0.08);
+}
